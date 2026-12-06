@@ -28,7 +28,6 @@ class GitHubService
         ];
 
         if (!$username || !$token) {
-            Log::warning('GitHub username or token is missing in .env');
             return $defaultStats;
         }
 
