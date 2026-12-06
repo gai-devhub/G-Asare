@@ -1284,8 +1284,8 @@
 
         .welcome-hero:not(.page-hero-single) .hero-image-right img,
         .about-me-image img {
-            -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.35) 92%, transparent 98%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.35) 92%, transparent 98%);
         }
 
         .page-hero-single .welcome-hero-inner {
@@ -4879,14 +4879,44 @@
 
         /* Responsive Design - Nav bar (WISP style floating dropdown card) */
         @media (max-width: 992px) {
+            html,
+            body {
+                overflow-x: clip !important;
+            }
+
+            body {
+                padding-top: 66px;
+            }
+
+            .welcome-hero:not(.page-hero-single) {
+                padding-top: 36px !important;
+                padding-bottom: 0 !important;
+            }
+
+            .welcome-hero:not(.page-hero-single) .hero-content-left {
+                padding-bottom: 12px !important;
+            }
+
+            .welcome-hero:not(.page-hero-single) .hero-image-right {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .welcome-hero:not(.page-hero-single) .hero-image-right img {
+                max-width: 340px !important;
+                margin: 0 auto !important;
+            }
+
             header.main-nav {
-                padding: 16px;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                z-index: 1100;
-                pointer-events: none;
+                padding: 0 !important;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                z-index: 1100 !important;
+                pointer-events: auto;
                 overflow: visible;
             }
 
@@ -4896,10 +4926,13 @@
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
-                padding: 10px 20px !important;
-                border-radius: 20px !important;
-                background: var(--bg-surface) !important;
-                box-shadow: var(--shadow) !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                padding: 14px 20px !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
                 pointer-events: auto !important;
                 overflow: visible !important;
             }
@@ -4939,8 +4972,8 @@
             /* Floating dropdown menu anchored top-right */
             .nav-links {
                 position: absolute !important;
-                top: calc(100% + 12px) !important;
-                right: 0 !important;
+                top: calc(100% + 10px) !important;
+                right: 16px !important;
                 left: auto !important;
                 width: 280px !important;
                 max-width: calc(100vw - 32px) !important;
@@ -5098,20 +5131,24 @@
         }
 
         @media (max-width: 768px) {
+            body {
+                padding-top: 64px;
+            }
+
             header.main-nav {
-                padding: 12px;
+                padding: 0;
             }
 
             header.main-nav.nav-floating .nav-inner {
-                padding: 8px 18px;
-                border-radius: 20px;
+                padding: 14px 18px !important;
+                border-radius: 0 !important;
             }
 
             .nav-floating .logo-icon {
-                width: 44px;
-                height: 44px;
-                margin-left: -4px;
-                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                margin-left: 0;
+                border-radius: 12px;
                 flex-shrink: 0;
             }
 
@@ -5261,19 +5298,19 @@
             }
 
             header.main-nav {
-                padding: 12px;
+                padding: 0;
             }
 
             header.main-nav.nav-floating .nav-inner {
-                padding: 8px 16px;
-                border-radius: 20px;
+                padding: 12px 16px !important;
+                border-radius: 0 !important;
             }
 
             .nav-floating .logo-icon {
-                width: 42px;
-                height: 42px;
-                margin-left: -4px;
-                border-radius: 50%;
+                width: 38px;
+                height: 38px;
+                margin-left: 0;
+                border-radius: 10px;
                 flex-shrink: 0;
             }
 
@@ -5305,19 +5342,19 @@
 
         @media (max-width: 480px) {
             header.main-nav {
-                padding: 10px 12px;
+                padding: 0;
             }
 
             header.main-nav.nav-floating .nav-inner {
-                padding: 8px 14px;
-                border-radius: 20px;
+                padding: 12px 14px !important;
+                border-radius: 0 !important;
             }
 
             .nav-floating .logo-icon {
-                width: 40px;
-                height: 40px;
-                margin-left: -4px;
-                border-radius: 50%;
+                width: 36px;
+                height: 36px;
+                margin-left: 0;
+                border-radius: 10px;
                 flex-shrink: 0;
             }
 
@@ -5535,7 +5572,7 @@
             .welcome-hero,
             #hero,
             #about-hero {
-                padding-top: 130px !important;
+                padding-top: 36px !important;
             }
 
             .impact-header,
@@ -5639,21 +5676,28 @@
 
             .welcome-hero,
             #hero {
-                padding-top: 135px !important;
-                padding-bottom: 40px !important;
+                padding-top: 32px !important;
+                padding-bottom: 0 !important;
                 min-height: auto !important;
             }
 
+            .welcome-hero.page-hero-single,
+            #hero.page-hero-single {
+                padding-bottom: 40px !important;
+            }
+
             #about-hero {
-                padding-top: 135px !important;
+                padding-top: 36px !important;
             }
 
             .hero-content-left h1,
             .hero-content-centered h1,
             #about-hero h1,
             .blog-hero h1 {
-                font-size: clamp(1.4rem, 4.5vw, 1.85rem) !important;
-                line-height: 1.25 !important;
+                font-size: clamp(1.85rem, 6.2vw, 3rem) !important;
+                font-weight: 800 !important;
+                line-height: 1.08 !important;
+                letter-spacing: -0.025em !important;
                 margin-bottom: 1rem !important;
                 text-wrap: balance !important;
             }
@@ -5902,10 +5946,10 @@
             }
 
             .nav-floating .logo-icon {
-                width: 38px;
-                height: 38px;
-                border-radius: 50%;
-                margin-left: -4px;
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                margin-left: 0;
             }
         }
 
@@ -6833,8 +6877,10 @@
 
             /* 1. Hero Section on mobile */
             .welcome-hero.hero-image-bg h1 {
-                font-size: clamp(1.35rem, 4.2vw, 1.8rem) !important;
-                line-height: 1.25 !important;
+                font-size: clamp(1.85rem, 6.2vw, 3rem) !important;
+                font-weight: 800 !important;
+                line-height: 1.08 !important;
+                letter-spacing: -0.025em !important;
                 margin-bottom: 1rem !important;
                 padding: 0 10px !important;
                 text-wrap: balance !important;
