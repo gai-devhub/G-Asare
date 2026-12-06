@@ -18,7 +18,7 @@
     <section id="hero" class="welcome-hero hero-image-bg page-hero-single hero-bg-gallery">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left hero-content-centered">
-                <h1>Gallery</h1>
+                <h1>Visual <span class="hero-title-accent">Gallery</span></h1>
                 <p>Project screenshots, event photos, and visual highlights. A glimpse into my work and experiences.</p>
                 <div class="hero-stats-inline">
                     <div class="hero-stat-item"><span class="hero-stat-num">{{ $folders->count() }}</span><span class="hero-stat-label">Folders</span></div>
@@ -71,10 +71,10 @@
     @if($folders->isEmpty())
     <section class="edu-section welcome-solutions">
         <div class="container">
-            <div class="empty-state" style="text-align: center; padding: 4rem 2rem; background: #fff; border-radius: 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); width: 100%;">
-                <i class="fas fa-images" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 1rem;"></i>
-                <h3 style="margin-bottom: 0.5rem; color: #1e293b;">No gallery items found</h3>
-                <p style="color: #64748b;">Check back later for updates!</p>
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="fas fa-images"></i></div>
+                <h3>No gallery items found</h3>
+                <p>Check back later for updates!</p>
             </div>
         </div>
     </section>

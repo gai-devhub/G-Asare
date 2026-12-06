@@ -26,7 +26,11 @@ class SubscriberController extends Controller
             'is_active' => true,
         ]);
 
-        Mail::to($request->email)->send(new WelcomeSubscriber($request->email));
+        try {
+            Mail::to($request->email)->send(new WelcomeSubscriber($request->email));
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Welcome subscriber email failed: ' . $e->getMessage());
+        }
 
         return response()->json(['success' => true, 'message' => 'Successfully subscribed!']);
     }

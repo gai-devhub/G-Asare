@@ -70,12 +70,8 @@ class ProfileController extends Controller
         ];
 
         if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $path = $file->store('profile_pic', 's3');
-            if (!$path) {
-                throw new \Exception("Failed to upload image to S3. Check if the file is valid and S3 permissions are correct.");
-            }
-            $profile->image_url = \Storage::disk('s3')->url($path);
+            \App\Support\MediaStorage::delete($profile->image_url);
+            $profile->image_url = \App\Support\MediaStorage::storeAndGetUrl($request->file('image'), 'profile_pic');
         }
 
         $profile->save();

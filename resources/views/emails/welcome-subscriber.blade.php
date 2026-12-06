@@ -82,7 +82,7 @@
         
         <div class="footer">
             <p>You received this email because you subscribed to Gilbert's Portfolio News.</p>
-            <p>If you no longer wish to receive these emails, you can <a href="{{ route('unsubscribe', ['email' => $subscriberEmail]) }}" class="unsubscribe-link">unsubscribe here</a>.</p>
+            <p>If you no longer wish to receive these emails, you can <a href="{{ \Illuminate\Support\Facades\URL::signedRoute('unsubscribe', ['email' => $subscriberEmail]) }}" class="unsubscribe-link">unsubscribe here</a>.</p>
             <p>&copy; {{ date('Y') }} Gilbert Asare. All rights reserved.</p>
         </div>
     </div>

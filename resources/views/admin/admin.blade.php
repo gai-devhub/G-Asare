@@ -6,8 +6,8 @@
     <title>@yield('title', 'Portfolio Manager') - Admin</title>
     @include('component.favicon')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ time() }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
     <style>
         /* ── Toast Notifications ───────────────────────────── */
         #toast-container {
@@ -36,7 +36,7 @@
             position: relative;
             overflow: hidden;
             border: 1px solid var(--border-color, #e5e7eb);
-            border-left: 4px solid var(--primary-color, #3b82f6);
+            border-left: 4px solid var(--color-primary, #16a34a);
             transform: translateX(120%);
             opacity: 0;
             transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
@@ -100,9 +100,10 @@
                 <button class="icon-btn mobile-menu-btn" id="mobile-menu-toggle">
                     <i class="fas fa-bars"></i>
                 </button>
-                <div class="logo">
-                    <span class="logo-text">Portfolio</span>
-                </div>
+                <a href="{{ route('admin.overview') }}" class="logo">
+                    <img src="{{ asset('images/logo.png') }}" alt="G-ASARE" class="logo-mark">
+                    <span class="logo-text">G - <span>ASARE</span></span>
+                </a>
             </div>
             
             <div class="header-middle">
@@ -115,6 +116,10 @@
             <div class="header-right">
                 <a href="{{ route('admin.search.page') }}" class="icon-btn mobile-search-btn" title="Search" id="mobile-search-btn">
                     <i class="fas fa-search"></i>
+                </a>
+                <a href="{{ url('/') }}" target="_blank" class="header-site-link header-icon-hide" title="View Live Portfolio">
+                    <span>Live Site</span>
+                    <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
                 <label class="icon-btn" title="Toggle Theme">
                     <input type="checkbox" id="dark-mode-toggle" style="display: none;">
@@ -151,11 +156,10 @@
                 <ul class="sidebar-menu">
                     <li><a href="{{ route('admin.overview') }}" class="{{ request()->routeIs('admin.overview') ? 'active' : '' }}"><i class="fas fa-house"></i> <span>Overview</span></a></li>
                     
-                    <li class="sidebar-dropdown {{ request()->routeIs('admin.about-me') || request()->routeIs('admin.web') || request()->routeIs('admin.skills') || request()->routeIs('admin.education') ? 'active open' : '' }}">
+                    <li class="sidebar-dropdown {{ request()->routeIs('admin.about-me') || request()->routeIs('admin.skills') || request()->routeIs('admin.education') ? 'active open' : '' }}">
                         <a href="#" class="sidebar-dropdown-trigger"><i class="fas fa-user-circle"></i> <span>Profile</span> <i class="fas fa-chevron-down dropdown-arrow"></i></a>
                         <ul class="sidebar-submenu">
                             <li><a href="{{ route('admin.about-me') }}" class="{{ request()->routeIs('admin.about-me') ? 'active' : '' }}">About Me</a></li>
-                            <li><a href="{{ route('admin.web') }}" class="{{ request()->routeIs('admin.web') ? 'active' : '' }}">Web Content</a></li>
                             <li><a href="{{ route('admin.skills') }}" class="{{ request()->routeIs('admin.skills') ? 'active' : '' }}">Skills</a></li>
                             <li><a href="{{ route('admin.education') }}" class="{{ request()->routeIs('admin.education') ? 'active' : '' }}">Education</a></li>
                         </ul>

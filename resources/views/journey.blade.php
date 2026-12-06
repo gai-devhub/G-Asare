@@ -18,7 +18,7 @@
     <section id="hero" class="welcome-hero hero-image-bg page-hero-single hero-bg-journey">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left hero-content-centered">
-                <h1>My Journey</h1>
+                <h1>My <span class="hero-title-accent">Journey</span></h1>
                 <p>Career milestones, work experience, education, and key achievements. A timeline of my professional growth and development.</p>
                 <div class="hero-stats-inline">
                     <div class="hero-stat-item"><span class="hero-stat-num">{{ date('Y') - 2024 }}+</span><span class="hero-stat-label">Years</span></div>

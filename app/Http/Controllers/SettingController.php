@@ -37,14 +37,6 @@ class SettingController extends Controller
         }
         Setting::set('maintenance_mode', $request->boolean('maintenance_mode'), 'boolean');
 
-        $videoKeys = ['blog_sidebar_video'];
-        foreach ($videoKeys as $vKey) {
-            if ($request->hasFile($vKey)) {
-                $path = $request->file($vKey)->store('videos', 's3');
-                Setting::set($vKey, \Storage::disk()->url($path), 'string');
-            }
-        }
-
         return back()->with('success', 'Settings saved.');
     }
 

@@ -18,12 +18,11 @@
     <section id="hero" class="welcome-hero hero-image-bg page-hero-single hero-bg-project">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left hero-content-centered">
-                <h1>My Project Portfolio</h1>
+                <h1>My Project <span class="hero-title-accent">Portfolio</span></h1>
                 <p>A curated collection of my work, showcasing web applications, design projects, and development solutions built with modern technologies.</p>
                 
                 <div class="hero-stats-inline">
                     <div class="hero-stat-item"><span class="hero-stat-num">{{ \App\Models\Project::count() ?? '80' }}+</span><span class="hero-stat-label">Projects</span></div>
-                    <div class="hero-stat-item"><span class="hero-stat-num">{{ \App\Models\Profile::first()->stat_clients ?? '50+' }}</span><span class="hero-stat-label">Happy Clients</span></div>
                     <div class="hero-stat-item"><span class="hero-stat-num">{{ \App\Models\Skill::count() ?? '8' }}+</span><span class="hero-stat-label">Technologies</span></div>
                     <div class="hero-stat-item"><span class="hero-stat-num">{{ date('Y') - 2024 }}+</span><span class="hero-stat-label">Years Experience</span></div>
                 </div>
@@ -137,17 +136,17 @@
     @endif
 
     <!-- Development Stats -->
-    <section class="welcome-empowering">
+    <section class="welcome-impact">
         <div class="container">
-            <div class="impact-header impact-header-spaced">
-                <h2 class="impact-title impact-title-light">Development Activity</h2>
-                <p class="impact-desc impact-desc-light">My coding contributions and project statistics</p>
+            <div class="impact-header">
+                <h2 class="impact-title">Development Activity</h2>
+                <p class="impact-desc">My coding contributions and project statistics</p>
             </div>
             <div class="impact-stats">
-                <div class="impact-stat"><span class="stat-num stat-light">{{ $githubStats['repositories'] ?? '142' }}</span><span class="stat-label stat-muted">Repositories</span></div>
-                <div class="impact-stat"><span class="stat-num stat-light">{{ $githubStats['commits'] ?? '1,248' }}</span><span class="stat-label stat-muted">Commits This Year</span></div>
-                <div class="impact-stat"><span class="stat-num stat-light">{{ $githubStats['collaborations'] ?? '89' }}</span><span class="stat-label stat-muted">Collaborations</span></div>
-                <div class="impact-stat"><span class="stat-num stat-light">{{ $githubStats['lines_of_code'] ?? '42k+' }}</span><span class="stat-label stat-muted">Lines of Code</span></div>
+                <div class="impact-stat"><span class="stat-num">{{ $githubStats['repositories'] ?? '142' }}</span><span class="stat-label">Repositories</span></div>
+                <div class="impact-stat"><span class="stat-num">{{ $githubStats['commits'] ?? '1,248' }}</span><span class="stat-label">Commits This Year</span></div>
+                <div class="impact-stat"><span class="stat-num">{{ $githubStats['collaborations'] ?? '89' }}</span><span class="stat-label">Collaborations</span></div>
+                <div class="impact-stat"><span class="stat-num">{{ $githubStats['lines_of_code'] ?? '42k+' }}</span><span class="stat-label">Lines of Code</span></div>
             </div>
         </div>
     </section>

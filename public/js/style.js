@@ -331,4 +331,48 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // ========== SCROLL REVEAL: Directional & background animations ==========
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('sr-ready');
+
+        const assignReveal = (selector, direction, staggerMs = 0) => {
+            document.querySelectorAll(selector).forEach((el, idx) => {
+                if (!el.hasAttribute('data-reveal')) {
+                    el.setAttribute('data-reveal', direction);
+                    if (staggerMs > 0) {
+                        el.dataset.revealDelay = `${Math.min(idx * staggerMs, 360)}ms`;
+                    }
+                }
+            });
+        };
+
+        // Split sections: slide in from left & right
+        assignReveal('.journey-image, .commitment-content, .cloud-capabilities-media, .empowering-media, .about-me-text, .connect-panel-dark, .featured-img, .skills-intro > h3, .skills-intro > p', 'left');
+        assignReveal('.journey-content, .commitment-image, .cloud-capabilities-grid > div:last-child, .empowering-content, .about-me-image, .connect-form-panel, .featured-content, .skill-levels > h3, .skill-levels > p', 'right');
+
+        // Image-background banners & showcase blocks: fade/emerge in and out
+        assignReveal('.statement-section', 'fade');
+        assignReveal('.section-title, .showcasing-header, .impact-header, .solutions-header, .post-detail-img', 'zoom');
+        assignReveal('.bento-item', 'zoom', 80);
+
+        // Cards, empty states & list items (both current and when populated): staggered rise
+        assignReveal('.solution-card, .competency-card, .welcome-blog-grid .article-card, .article-card, .impact-stat, .project-card, .cert-card, .award-card, .gallery-card, .gallery-item, .doc-item, .education-card, .value-card, .interest-card, .skill-category, .skill-level-item, .story-text, .empty-state', 'up', 80);
+        assignReveal('.capability-item', 'right', 90);
+        assignReveal('.edu-timeline-item, .timeline-item', 'up', 80);
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transitionDelay = entry.target.dataset.revealDelay || '0ms';
+                    entry.target.classList.add('is-revealed');
+                } else if (entry.boundingClientRect.top > 0) {
+                    entry.target.style.transitionDelay = '0ms';
+                    entry.target.classList.remove('is-revealed');
+                }
+            });
+        }, { threshold: 0.05, rootMargin: '0px 0px -22% 0px' });
+
+        document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+    }
+
 });

@@ -11,7 +11,8 @@
                 <p class="site-footer-tagline">Building modern application solutions with clean code, creativity, and a commitment to excellence.</p>
                 <div class="site-footer-social">
                     @if($profile && !empty($profile->social_links))
-                        @foreach(array_slice($profile->social_links, 0, 4, true) as $platform => $url)
+                        @php $hasWhatsapp = false; @endphp
+                        @foreach(array_slice($profile->social_links, 0, 5, true) as $platform => $url)
                             @php
                                 $icon = 'fa-link';
                                 $platformLower = strtolower($platform);
@@ -24,15 +25,20 @@
                                 elseif (str_contains($platformLower, 'dribbble')) $icon = 'fa-dribbble';
                                 elseif (str_contains($platformLower, 'behance')) $icon = 'fa-behance';
                                 elseif (str_contains($platformLower, 'codepen')) $icon = 'fa-codepen';
-                                elseif (str_contains($platformLower, 'whatsapp')) $icon = 'fa-whatsapp';
+                                elseif (str_contains($platformLower, 'whatsapp')) { $icon = 'fa-whatsapp'; $hasWhatsapp = true; }
                             @endphp
                             <a href="{{ $url }}" aria-label="{{ ucfirst($platform) }}" target="_blank" rel="noopener noreferrer"><i class="{{ $icon === 'fa-link' ? 'fas' : 'fab' }} {{ $icon }}"></i></a>
                         @endforeach
+                        @if(!$hasWhatsapp)
+                            @php $waNumber = preg_replace('/[^0-9]/', '', ($profile->contact_info ?? [])['whatsapp'] ?? ($profile->phone ?? '233599215326')); @endphp
+                            <a href="https://wa.me/{{ $waNumber }}" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                        @endif
                     @else
                         <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                         <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/233599215326" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
                     @endif
                 </div>
             </div>

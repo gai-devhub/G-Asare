@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v={{ filemtime(public_path('css/auth.css')) }}">
     @include('component.favicon')
     <style>
         .passcode-container {
@@ -53,7 +53,18 @@
     </style>
 </head>
 <body>
+    <div class="auth-corner-image" aria-hidden="true">
+        <img src="{{ asset('images/logo.png') }}" alt="">
+    </div>
     <div class="auth-wrapper">
+        <div class="auth-brand">
+            <a href="{{ url('/') }}" class="auth-brand-link">
+                <img src="{{ asset('images/logo.png') }}" alt="G-ASARE" class="auth-brand-logo">
+                <span class="auth-brand-name">G - <span>ASARE</span></span>
+            </a>
+            <a href="{{ url('/') }}" class="auth-back-link"><i class="fas fa-arrow-left"></i> Portfolio</a>
+        </div>
+
         <div class="auth-card">
             <div class="auth-form-pane active">
                 <div class="passcode-header">

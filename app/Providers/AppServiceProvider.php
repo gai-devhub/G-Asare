@@ -44,10 +44,11 @@ class AppServiceProvider extends ServiceProvider
                     foreach ($iterator as $file) {
                         $storageBytes += $file->getSize();
                     }
-                } catch (\Exception $e) {}
+                } catch (\Throwable $e) {}
 
-                $storageMB = number_format($storageBytes / 1048576, 1);
-                $storagePercent = number_format(($storageMB / 1024) * 100, 1);
+                $rawMB = $storageBytes / 1048576;
+                $storageMB = number_format($rawMB, 1);
+                $storagePercent = number_format(($rawMB / 1024) * 100, 1);
                 return [
                     'storageMB' => $storageMB,
                     'storagePercent' => $storagePercent

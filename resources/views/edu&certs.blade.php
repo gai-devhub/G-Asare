@@ -19,7 +19,7 @@
     <section id="hero" class="welcome-hero hero-image-bg page-hero-single hero-bg-educerts">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left hero-content-centered">
-                <h1>Education & Certifications</h1>
+                <h1>Education &amp; <span class="hero-title-accent">Certifications</span></h1>
                 <p>My academic journey, professional certifications, awards, and key documents. A comprehensive overview of my qualifications and achievements.</p>
                 <div class="hero-stats-inline">
                     <div class="hero-stat-item"><span class="hero-stat-num" id="eduCount">{{ $educations->count() }}</span><span class="hero-stat-label">Education</span></div>
@@ -154,7 +154,7 @@
                     </div>
                     @if($doc->file_path)
                     <div class="doc-item-actions">
-                        <a href="#" class="doc-item-view" data-url="{{ str_starts_with($doc->file_path, 'http') ? $doc->file_path : \Storage::disk('s3')->url($doc->file_path) }}" data-title="{{ $doc->title }}"><i class="fas fa-eye"></i> View</a>
+                        <a href="#" class="doc-item-view" data-url="{{ \App\Support\MediaStorage::url($doc->file_path) }}" data-title="{{ $doc->title }}"><i class="fas fa-eye"></i> View</a>
                         <a href="{{ route('documents.download', $doc) }}" class="doc-item-download"><i class="fas fa-download"></i> Download</a>
                     </div>
                     @endif

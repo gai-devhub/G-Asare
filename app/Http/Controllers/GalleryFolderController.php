@@ -18,8 +18,7 @@ class GalleryFolderController extends Controller
         ]);
 
         if ($request->hasFile('cover_image')) {
-            $path = $request->file('cover_image')->store('gallery_folders', 's3');
-            $validated['cover_image_url'] = \Storage::disk()->url($path);
+            $validated['cover_image_url'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('cover_image'), 'gallery_folders');
         }
 
         GalleryFolder::create($validated);
@@ -44,8 +43,8 @@ class GalleryFolderController extends Controller
         ]);
 
         if ($request->hasFile('cover_image')) {
-            $path = $request->file('cover_image')->store('gallery_folders', 's3');
-            $validated['cover_image_url'] = \Storage::disk()->url($path);
+            \App\Support\MediaStorage::delete($galleryFolder->cover_image_url);
+            $validated['cover_image_url'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('cover_image'), 'gallery_folders');
         }
 
         $galleryFolder->update($validated);
@@ -55,6 +54,10 @@ class GalleryFolderController extends Controller
 
     public function destroy(GalleryFolder $galleryFolder)
     {
+        foreach ($galleryFolder->items as $item) {
+            \App\Support\MediaStorage::delete($item->image_url);
+        }
+        \App\Support\MediaStorage::delete($galleryFolder->cover_image_url);
         $galleryFolder->items()->delete(); // Delete all items inside
         $galleryFolder->delete();
         return redirect()->route('admin.gallery')->with('success', 'Folder and its contents deleted.');

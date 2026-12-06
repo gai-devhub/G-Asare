@@ -3,6 +3,10 @@
 @section('title', 'Blog Posts')
 
 @push('topbar-add')
+<form method="POST" action="{{ route('admin.blog-posts.generate-weekly') }}" style="display:inline-block; margin-right: 8px;">
+    @csrf
+    <button type="submit" class="btn btn-secondary"><i class="fas fa-robot"></i> Generate AI Weekly Post</button>
+</form>
 <button type="button" class="btn btn-primary" data-modal-open="add-blog-modal"><i class="fas fa-plus"></i> Add Blog Post</button>
 @endpush
 

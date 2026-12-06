@@ -18,7 +18,7 @@
     <section id="hero" class="welcome-hero hero-image-bg page-hero-single hero-bg-services">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left hero-content-centered">
-                <h1>Software Engineering &<br>Cloud Architecture Services</h1>
+                <h1>Software Engineering &amp;<br><span class="hero-title-accent">Cloud Architecture Services</span></h1>
                 <p>As a Software Engineering student and AWS Cloud Practitioner, I provide modern web development and cloud infrastructure solutions tailored to your needs. Combining clean code with scalable AWS architectures.</p>
             </div>
         </div>
@@ -34,29 +34,48 @@
             <div class="solutions-cards">
                 <div class="solution-card">
                     <div class="solution-card-body">
-                        <h3>Web Development</h3>
-                        <p>Custom websites and web applications built with modern technologies. Clean code, fast performance, and scalable architecture.</p>
-                    </div>
-                    <div class="solution-card-img">
-                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Web Development">
+                        <div class="solution-card-top">
+                            <span class="solution-eyebrow">01 / Mobile &amp; Web</span>
+                            <span class="solution-icon"><i class="fas fa-mobile-alt"></i></span>
+                        </div>
+                        <h3>Mobile &amp; Web Development</h3>
+                        <p>Responsive web and cross-platform mobile applications built with modern frameworks, clean architecture, and fast performance.</p>
+                        <div class="solution-tags">
+                            <span class="solution-tag">Laravel</span>
+                            <span class="solution-tag">React</span>
+                            <span class="solution-tag">Mobile UI</span>
+                        </div>
                     </div>
                 </div>
                 <div class="solution-card">
                     <div class="solution-card-body">
+                        <div class="solution-card-top">
+                            <span class="solution-eyebrow">02 / APIs &amp; Systems</span>
+                            <span class="solution-icon"><i class="fas fa-server"></i></span>
+                        </div>
                         <h3>Backend Development</h3>
-                        <p>Building robust, secure, and scalable server-side applications and RESTful APIs using PHP, Laravel, and Node.js.</p>
-                    </div>
-                    <div class="solution-card-img">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Backend Server Code">
+                        <p>Building robust, secure, and scalable server-side applications and RESTful APIs using Python, PHP, C++, and Node.js.</p>
+                        <div class="solution-tags">
+                            <span class="solution-tag">Python</span>
+                            <span class="solution-tag">PHP</span>
+                            <span class="solution-tag">C++</span>
+                            <span class="solution-tag">Node.js</span>
+                        </div>
                     </div>
                 </div>
                 <div class="solution-card">
                     <div class="solution-card-body">
+                        <div class="solution-card-top">
+                            <span class="solution-eyebrow">03 / AWS Cloud</span>
+                            <span class="solution-icon"><i class="fab fa-aws"></i></span>
+                        </div>
                         <h3>Cloud Architecture</h3>
                         <p>Designing secure, highly available, and cost-effective cloud solutions on AWS. Preparation for AWS Solutions Architect certification ensures industry best practices.</p>
-                    </div>
-                    <div class="solution-card-img">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Consulting">
+                        <div class="solution-tags">
+                            <span class="solution-tag">EC2</span>
+                            <span class="solution-tag">S3</span>
+                            <span class="solution-tag">IAM</span>
+                        </div>
                     </div>
                 </div>
             </div>

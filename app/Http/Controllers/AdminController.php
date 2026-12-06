@@ -48,12 +48,13 @@ class AdminController extends Controller
             foreach ($iterator as $file) {
                 $storageBytes += $file->getSize();
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // Fallback just in case of permission issues
         }
 
-        $storageMB = number_format($storageBytes / 1048576, 1);
-        $storagePercent = number_format(($storageMB / 1024) * 100, 1); // out of 1GB
+        $rawMB = $storageBytes / 1048576;
+        $storageMB = number_format($rawMB, 1);
+        $storagePercent = number_format(($rawMB / 1024) * 100, 1); // out of 1GB
 
         // For Bar Chart
         $months = [];

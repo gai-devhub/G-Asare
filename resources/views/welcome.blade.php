@@ -20,8 +20,8 @@
     <section id="hero" class="welcome-hero hero-image-bg hero-bg-welcome">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left">
-                <h1>Software Engineer & Cloud Enthusiast</h1>
-                <p>Hi, I'm Gilbert Asare! I'm a Software Engineering student at Ghana Communication Technology University, an AWS Cloud Practitioner, and an Aspiring AWS Solutions Architect. Building scalable, secure, and modern digital experiences.</p>
+                <h1>Software Engineer &amp;<br><span class="hero-title-accent">Cloud Practitioner</span></h1>
+                <p>Hi, I'm Gilbert Asare — a Software Engineering student at Ghana Communication Technology University, AWS Cloud Practitioner, and aspiring Solutions Architect building scalable, secure, and modern digital systems.</p>
             </div>
             <div class="hero-image-right" style="display: flex; align-items: center; justify-content: center;">
                 @if($webContent->hero_image_url)
@@ -195,29 +195,48 @@
             <div class="solutions-cards">
                 <div class="solution-card">
                     <div class="solution-card-body">
-                        <h3>Web Development</h3>
-                        <p>Custom websites and web applications built with modern technologies. Clean code, fast performance, and scalable architecture.</p>
-                    </div>
-                    <div class="solution-card-img">
-                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Web Development">
+                        <div class="solution-card-top">
+                            <span class="solution-eyebrow">01 / Mobile &amp; Web</span>
+                            <span class="solution-icon"><i class="fas fa-mobile-alt"></i></span>
+                        </div>
+                        <h3>Mobile &amp; Web Development</h3>
+                        <p>Responsive web and cross-platform mobile applications built with modern frameworks, clean architecture, and fast performance.</p>
+                        <div class="solution-tags">
+                            <span class="solution-tag">Laravel</span>
+                            <span class="solution-tag">React</span>
+                            <span class="solution-tag">Mobile UI</span>
+                        </div>
                     </div>
                 </div>
                 <div class="solution-card">
                     <div class="solution-card-body">
+                        <div class="solution-card-top">
+                            <span class="solution-eyebrow">02 / APIs &amp; Systems</span>
+                            <span class="solution-icon"><i class="fas fa-server"></i></span>
+                        </div>
                         <h3>Backend Development</h3>
-                        <p>Building robust, secure, and scalable server-side applications and RESTful APIs using PHP, Laravel, and Node.js.</p>
-                    </div>
-                    <div class="solution-card-img">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Backend Server Code">
+                        <p>Building robust, secure, and scalable server-side applications and RESTful APIs using Python, PHP, C++, and Node.js.</p>
+                        <div class="solution-tags">
+                            <span class="solution-tag">Python</span>
+                            <span class="solution-tag">PHP</span>
+                            <span class="solution-tag">C++</span>
+                            <span class="solution-tag">Node.js</span>
+                        </div>
                     </div>
                 </div>
                 <div class="solution-card">
                     <div class="solution-card-body">
+                        <div class="solution-card-top">
+                            <span class="solution-eyebrow">03 / AWS Cloud</span>
+                            <span class="solution-icon"><i class="fab fa-aws"></i></span>
+                        </div>
                         <h3>Cloud Architecture</h3>
-                        <p>Designing secure, highly available, and cost-effective cloud solutions on AWS to support modern web applications.</p>
-                    </div>
-                    <div class="solution-card-img">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Consulting">
+                        <p>Designing secure, highly available, and cost-effective cloud solutions on AWS to support modern applications.</p>
+                        <div class="solution-tags">
+                            <span class="solution-tag">EC2</span>
+                            <span class="solution-tag">S3</span>
+                            <span class="solution-tag">IAM</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -256,17 +275,6 @@
         </div>
     </section>
     @endif
-
-    <!-- Bridging the Gap - Image 2 full-width -->
-    <section class="welcome-video-hero hero-bg-welcome">
-        <div class="container">
-            <div>
-                <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Bridging the Gap</h2>
-                <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.25rem; max-width: 650px; margin: 0; line-height: 1.6;">Passionate about combining innovative software engineering with resilient AWS cloud infrastructure to build scalable, modern solutions.</p>
-            </div>
-            <a href="/about" class="video-cta-btn" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-rocket"></i> My Journey So Far</a>
-        </div>
-    </section>
 
     <!-- Discover the Journey - Image 3 style -->
     <section class="welcome-journey">
@@ -321,35 +329,37 @@
     </section>
 
     <!-- Cloud Capabilities Section -->
-    <section class="cloud-capabilities" style="padding: 80px 0; background-color: var(--bg);">
-        <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
-            <div style="flex: 1; min-width: 300px;">
-                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Earth from space" style="width: 100%; border-radius: 12px; box-shadow: var(--shadow);">
+    <section class="cloud-capabilities">
+        <div class="container cloud-capabilities-grid">
+            <div class="cloud-capabilities-media">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Global Cloud Infrastructure">
             </div>
-            <div style="flex: 1; min-width: 300px;">
-                <span style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">AWS Infrastructure</span>
-                <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 20px; color: var(--text);">Cloud Capabilities</h2>
-                <p style="color: var(--text-muted); margin-bottom: 30px; line-height: 1.6;">Leveraging my AWS Certified Cloud Practitioner competencies, I design environments focusing on reliability, structural isolation, and optimized asset delivery.</p>
-                
-                <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
-                    <div style="color: #f59e0b; font-size: 1.5rem; margin-right: 20px; min-width: 30px; text-align: center;"><i class="fas fa-shield-alt"></i></div>
-                    <div>
-                        <h4 style="margin: 0 0 5px; font-weight: 600; font-size: 1.1rem; color: var(--text);">IAM Security:</h4>
-                        <p style="margin: 0; color: var(--text-muted);">Adhering strictly to least-privilege configurations.</p>
+            <div>
+                <span class="section-eyebrow">AWS Infrastructure</span>
+                <h2 style="font-size: 2.3rem; font-weight: 700; margin-bottom: 16px; color: var(--text);">Cloud Capabilities</h2>
+                <p style="color: var(--text-muted); margin-bottom: 26px; line-height: 1.7;">Leveraging my AWS Certified Cloud Practitioner competencies, I design environments focusing on reliability, structural isolation, and optimized asset delivery.</p>
+
+                <div class="capability-list">
+                    <div class="capability-item">
+                        <div class="capability-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div>
+                            <h4 style="margin: 0 0 4px; font-weight: 600; font-size: 1.05rem; color: var(--text);">IAM Security</h4>
+                            <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">Adhering strictly to least-privilege access policies and role isolation.</p>
+                        </div>
                     </div>
-                </div>
-                <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
-                    <div style="color: #f59e0b; font-size: 1.5rem; margin-right: 20px; min-width: 30px; text-align: center;"><i class="fas fa-server"></i></div>
-                    <div>
-                        <h4 style="margin: 0 0 5px; font-weight: 600; font-size: 1.1rem; color: var(--text);">Compute & Storage:</h4>
-                        <p style="margin: 0; color: var(--text-muted);">Practical provisioning of EC2 layers alongside S3 buckets.</p>
+                    <div class="capability-item">
+                        <div class="capability-icon"><i class="fas fa-server"></i></div>
+                        <div>
+                            <h4 style="margin: 0 0 4px; font-weight: 600; font-size: 1.05rem; color: var(--text);">Compute &amp; Storage</h4>
+                            <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">Practical provisioning of EC2 layers alongside durable S3 object storage.</p>
+                        </div>
                     </div>
-                </div>
-                <div style="display: flex; align-items: flex-start;">
-                    <div style="color: #f59e0b; font-size: 1.5rem; margin-right: 20px; min-width: 30px; text-align: center;"><i class="fas fa-network-wired"></i></div>
-                    <div>
-                        <h4 style="margin: 0 0 5px; font-weight: 600; font-size: 1.1rem; color: var(--text);">Database Management:</h4>
-                        <p style="margin: 0; color: var(--text-muted);">Managed configuration of relational deployments via AWS RDS.</p>
+                    <div class="capability-item">
+                        <div class="capability-icon"><i class="fas fa-network-wired"></i></div>
+                        <div>
+                            <h4 style="margin: 0 0 4px; font-weight: 600; font-size: 1.05rem; color: var(--text);">Database Management</h4>
+                            <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">Managed configuration of relational deployments via AWS RDS.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -357,25 +367,28 @@
     </section>
 
     <!-- Core Competencies Section -->
-    <section class="core-competencies" style="padding: 80px 0; background-color: var(--bg-surface);">
+    <section class="core-competencies">
         <div class="container">
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 50px; gap: 20px;">
-                <h2 style="font-size: 2.2rem; font-weight: 700; color: var(--text); margin: 0; flex: 1; min-width: 300px;">Core Competencies & Expertise</h2>
-                <p style="color: var(--text-muted); margin: 0; flex: 1; min-width: 300px; line-height: 1.6; border-left: 2px solid var(--border); padding-left: 20px;">Bridging the gap between robust software engineering practices and optimized cloud deployments.</p>
+            <div class="competency-header">
+                <h2 style="font-size: 2.2rem; font-weight: 700; color: var(--text); margin: 0; flex: 1; min-width: 280px;">Core Competencies &amp; Expertise</h2>
+                <p style="color: var(--text-muted); margin: 0; flex: 1; min-width: 280px; line-height: 1.65; border-left: 3px solid var(--color-primary); padding-left: 20px;">Bridging the gap between robust software engineering practices and optimized cloud deployments.</p>
             </div>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
-                <div style="background: var(--bg); padding: 40px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);">
-                    <h3 style="font-size: 1.4rem; font-weight: 600; margin-bottom: 15px; color: var(--text);">Cloud Infrastructure</h3>
-                    <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;">Designing secure environments using IAM, configuring scalable compute instances with EC2, and managing object storage via S3. Focused on cloud cost-optimization and high availability.</p>
+
+            <div class="competency-grid">
+                <div class="competency-card">
+                    <div class="competency-icon"><i class="fas fa-cloud"></i></div>
+                    <h3 style="font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; color: var(--text);">Cloud Infrastructure</h3>
+                    <p style="color: var(--text-muted); line-height: 1.65; font-size: 0.95rem; margin: 0;">Designing secure environments using IAM, configuring scalable compute instances with EC2, and managing object storage via S3. Focused on cloud cost-optimization and high availability.</p>
                 </div>
-                <div style="background: var(--bg); padding: 40px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);">
-                    <h3 style="font-size: 1.4rem; font-weight: 600; margin-bottom: 15px; color: var(--text);">Backend Engineering</h3>
-                    <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;">Building reliable application logic, RESTful APIs, and relational databases. Extensive architectural work with modern frameworks like Laravel and native PHP development.</p>
+                <div class="competency-card">
+                    <div class="competency-icon"><i class="fas fa-database"></i></div>
+                    <h3 style="font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; color: var(--text);">Backend Engineering</h3>
+                    <p style="color: var(--text-muted); line-height: 1.65; font-size: 0.95rem; margin: 0;">Building reliable application logic, RESTful APIs, and relational databases. Extensive architectural work with modern frameworks like Laravel and native PHP development.</p>
                 </div>
-                <div style="background: var(--bg); padding: 40px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);">
-                    <h3 style="font-size: 1.4rem; font-weight: 600; margin-bottom: 15px; color: var(--text);">Frontend Integration</h3>
-                    <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;">Developing responsive layouts and dynamic frontend logic. Emphasizing semantic HTML, modular CSS structure, and modern interactive web experiences.</p>
+                <div class="competency-card">
+                    <div class="competency-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3 style="font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; color: var(--text);">Frontend Integration</h3>
+                    <p style="color: var(--text-muted); line-height: 1.65; font-size: 0.95rem; margin: 0;">Developing responsive layouts and dynamic frontend logic. Emphasizing semantic HTML, modular CSS structure, and modern interactive web experiences.</p>
                 </div>
             </div>
         </div>
@@ -387,7 +400,7 @@
             <div class="empowering-media">
                 <div class="empowering-main-img">
                     <img src="{{ asset('images/gilly.jpeg') }}" alt="Gilbert">
-                    <div class="empowering-overlay-box">Clean code. Modern stack. Delivered on time.</div>
+                    <div class="empowering-overlay-box">Clean code. Resilient cloud. Built to scale.</div>
                 </div>
                 <div class="empowering-thumbnails">
                     <div class="thumb" style="overflow: hidden; border-radius: 12px; padding: 0; border: none;"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Code snippet" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"></div>
@@ -396,14 +409,14 @@
                 </div>
             </div>
             <div class="empowering-content">
-                <h2><span class="text-muted">Empowering Your Business With</span><br>Expert Solutions</h2>
+                <h2><span class="text-muted">What I Bring to Every Project</span><br>Engineering &amp; Cloud Craft</h2>
                 <ul class="empowering-list">
-                    <li><i class="fas fa-check"></i> Responsive, accessible design for all devices</li>
-                    <li><i class="fas fa-check"></i> Performance optimization and SEO best practices</li>
-                    <li><i class="fas fa-check"></i> Ongoing support and maintenance</li>
+                    <li><i class="fas fa-check"></i> Clean, maintainable architecture across mobile, web, and backend</li>
+                    <li><i class="fas fa-check"></i> Cloud-ready deployments on AWS with security best practices</li>
+                    <li><i class="fas fa-check"></i> Responsive, accessible, and performance-focused interfaces</li>
                 </ul>
-                <p>I bring years of experience and a commitment to quality. Every project receives the same level of attention to detail and dedication to excellence.</p>
-                <p>Let's build something great together. Get in touch to discuss your next project.</p>
+                <p>As a Software Engineer and AWS Certified Cloud Practitioner, I focus on writing reliable code, designing resilient systems, and turning ideas into production-ready software.</p>
+                <p>Have a project, role, or collaboration in mind? Let's connect and build something impactful.</p>
                 <a href="{{ route('connect') }}" class="cta-button journey-cta">Get in Touch <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>

@@ -15,7 +15,6 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\JourneyController;
 use App\Http\Controllers\WebController;
-use App\Http\Controllers\WebContentController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\SubscriberController;
@@ -26,13 +25,8 @@ use Illuminate\Support\Facades\Route;
 // Free routes
 Route::get('/', [App\Http\Controllers\WelcomeController::class, '__invoke']);
 
-Route::get('/fix-storage', function () {
-    \Illuminate\Support\Facades\Artisan::call('storage:link');
-    return 'Storage link created successfully! Your images and documents should now work. You can remove this route later.';
-});
-
-Route::post('/subscribe', [SubscriberController::class, 'store'])->name('subscribe');
-Route::get('/unsubscribe/{email}', [SubscriberController::class, 'unsubscribe'])->name('unsubscribe');
+Route::post('/subscribe', [SubscriberController::class, 'store'])->middleware('throttle:10,1')->name('subscribe');
+Route::get('/unsubscribe/{email}', [SubscriberController::class, 'unsubscribe'])->middleware('signed')->name('unsubscribe');
 
 Route::get('/skills', [SkillController::class, 'publicIndex'])->name('skills');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
@@ -44,7 +38,7 @@ Route::get('/about', [ProfileController::class, 'publicAbout'])->name('about');
 Route::get('/services', function () { return view('services'); })->name('services');
 Route::get('/projects', [ProjectController::class, 'publicIndex'])->name('projects');
 Route::get('/connect', function () { return view('connect'); })->name('connect');
-Route::post('/connect', [App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
+Route::post('/connect', [App\Http\Controllers\ContactController::class, 'store'])->middleware('throttle:10,1')->name('contact.store');
 Route::get('/edu&certs', [EducationController::class, 'publicIndex'])->name('edu&certs');
 Route::get('/documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
 Route::get('/news', [BlogPostController::class, 'publicIndex'])->name('blog');
@@ -52,16 +46,16 @@ Route::get('/news/{slug}', [BlogPostController::class, 'publicShow'])->name('blo
 
 //Auth routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login/request-code', [AuthController::class, 'requestAccessCode'])->name('login.request-code');
-Route::post('/login/verify', [AuthController::class, 'verifyAndLogin'])->name('login.verify');
+Route::post('/login/request-code', [AuthController::class, 'requestAccessCode'])->middleware('throttle:5,1')->name('login.request-code');
+Route::post('/login/verify', [AuthController::class, 'verifyAndLogin'])->middleware('throttle:5,1')->name('login.verify');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.submit');
 
 Route::middleware('auth')->group(function () {
     Route::get('/login/passcode', [AuthController::class, 'showPasscodeForm'])->name('login.passcode');
-    Route::post('/login/passcode', [AuthController::class, 'verifyPasscode'])->name('login.passcode.verify');
+    Route::post('/login/passcode', [AuthController::class, 'verifyPasscode'])->middleware('throttle:5,1')->name('login.passcode.verify');
 });
 
 // Admin routes (protected)
@@ -78,10 +72,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', \App\Http\Middleware
     // About Me / Profile
     Route::get('/about-me', [ProfileController::class, 'edit'])->name('about-me');
     Route::put('/about-me', [ProfileController::class, 'update'])->name('about-me.update');
-
-    // Web Content
-    Route::get('/web', [WebContentController::class, 'edit'])->name('web');
-    Route::put('/web', [WebContentController::class, 'update'])->name('web.update');
 
     // Skills
     Route::get('/skills', [SkillController::class, 'index'])->name('skills');
@@ -116,6 +106,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', \App\Http\Middleware
 
     // Blog Posts
     Route::get('/blog-posts', [BlogPostController::class, 'index'])->name('blog-posts');
+    Route::post('/blog-posts/generate-weekly', [BlogPostController::class, 'generateWeekly'])->name('blog-posts.generate-weekly');
     Route::post('/blog-posts', [BlogPostController::class, 'store'])->name('blog-posts.store');
     Route::put('/blog-posts/{blogPost}', [BlogPostController::class, 'update'])->name('blog-posts.update');
     Route::delete('/blog-posts/{blogPost}', [BlogPostController::class, 'destroy'])->name('blog-posts.destroy');

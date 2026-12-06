@@ -31,10 +31,8 @@ class GalleryController extends Controller
 
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
-                $path = $file->store('gallery', 's3');
-                
                 GalleryItem::create([
-                    'image_url' => \Storage::disk()->url($path),
+                    'image_url' => \App\Support\MediaStorage::storeAndGetUrl($file, 'gallery'),
                     'category' => $validated['category'] ?? null,
                     'gallery_folder_id' => $validated['gallery_folder_id'] ?? null,
                     'is_active' => true,
@@ -59,8 +57,8 @@ class GalleryController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('gallery', 's3');
-            $validated['image_url'] = \Storage::disk()->url($path);
+            \App\Support\MediaStorage::delete($galleryItem->image_url);
+            $validated['image_url'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('image'), 'gallery');
         }
 
         $galleryItem->update($validated);
@@ -70,6 +68,7 @@ class GalleryController extends Controller
 
     public function destroy(GalleryItem $galleryItem)
     {
+        \App\Support\MediaStorage::delete($galleryItem->image_url);
         $galleryItem->delete();
         return back()->with('success', 'Gallery item deleted.');
     }

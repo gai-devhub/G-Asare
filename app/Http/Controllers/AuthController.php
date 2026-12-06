@@ -48,12 +48,15 @@ class AuthController extends Controller
             Mail::to($request->email)->send(new AccessCodeMail($code, 5));
         } catch (TransportExceptionInterface $e) {
             $emailSent = false;
-            Log::info('SMTP failed. Access code for ' . $request->email . ': ' . $code . ' (expires in 5 min)');
+            Log::error('Access code email delivery failed for ' . $request->email . ': ' . $e->getMessage());
+            if (app()->isLocal()) {
+                Log::info('Local dev access code for ' . $request->email . ': ' . $code . ' (expires in 5 min)');
+            }
         }
 
         $message = $emailSent
             ? 'Access code sent! Check your email.'
-            : 'Email delivery failed. Check storage/logs/laravel.log for your code (search for your email).';
+            : 'Email delivery failed. Please check your mail configuration or try again later.';
 
         return redirect()->route('login')->with([
             'login_email' => $request->email,
@@ -109,7 +112,7 @@ class AuthController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users|in:gasare5326@gmail.com,gai.dev.official@gmail.com',
-            'password' => ['required', 'confirmed', Password::defaults()],
+            'password' => ['required', Password::defaults()],
             'passcode' => 'required|string|size:6|regex:/^\d{6}$/',
         ], [
             'passcode.regex' => 'Passcode must be 6 digits (numbers only).',

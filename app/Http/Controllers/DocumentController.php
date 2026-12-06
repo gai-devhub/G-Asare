@@ -28,11 +28,7 @@ class DocumentController extends Controller
         if ($request->hasFile('file_path')) {
             $file = $request->file('file_path');
             $filename = time() . '_' . preg_replace('/[^A-Za-z0-9_\-\.]/', '_', $file->getClientOriginalName());
-            $path = $file->storeAs('documents', $filename, 's3');
-            if (!$path) {
-                throw new \Exception("Failed to upload document to S3.");
-            }
-            $validated['file_path'] = $path;
+            $validated['file_path'] = \App\Support\MediaStorage::storeAsPath($file, 'documents', $filename);
         }
 
         $document = Document::create($validated);
@@ -58,13 +54,10 @@ class DocumentController extends Controller
         ]);
 
         if ($request->hasFile('file_path')) {
+            \App\Support\MediaStorage::delete($document->file_path);
             $file = $request->file('file_path');
             $filename = time() . '_' . preg_replace('/[^A-Za-z0-9_\-\.]/', '_', $file->getClientOriginalName());
-            $path = $file->storeAs('documents', $filename, 's3');
-            if (!$path) {
-                throw new \Exception("Failed to upload document to S3.");
-            }
-            $validated['file_path'] = $path;
+            $validated['file_path'] = \App\Support\MediaStorage::storeAsPath($file, 'documents', $filename);
         } else {
             unset($validated['file_path']);
         }
@@ -83,6 +76,7 @@ class DocumentController extends Controller
     public function destroy(Document $document)
     {
         $title = $document->title;
+        \App\Support\MediaStorage::delete($document->file_path);
         $document->delete();
         ActivityLog::recordFromRequest(
             'Admin',
@@ -109,15 +103,19 @@ class DocumentController extends Controller
             $isStorage = false;
         }
         
-        try {
-            if ($isStorage && !\Storage::disk()->exists($relativePath)) {
-                abort(404, 'File not found on server');
+        $disk = \App\Support\MediaStorage::diskName();
+
+        if ($isStorage) {
+            try {
+                if (!\Storage::disk($disk)->exists($relativePath)) {
+                    abort(404, 'File not found on server');
+                }
+            } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+                throw $e;
+            } catch (\Exception $e) {
+                abort(500, 'Could not access storage disk.');
             }
-        } catch (\Exception $e) {
-            // Ignore existence check errors if S3 is not configured properly
-        } 
-        
-        if (!$isStorage) {
+        } else {
             $path = public_path(ltrim($document->file_path, '/'));
             if (!file_exists($path)) {
                 abort(404, 'File not found on server');
@@ -130,8 +128,8 @@ class DocumentController extends Controller
         } else {
             $extension = pathinfo($path, PATHINFO_EXTENSION);
         }
-        
-        $filename = \Illuminate\Support\Str::slug($document->title) . '.' . $extension;
+
+        $filename = \Illuminate\Support\Str::slug($document->title) . ($extension ? '.' . $extension : '');
 
         ActivityLog::recordFromRequest(
             'Download',
@@ -141,9 +139,9 @@ class DocumentController extends Controller
 
         if ($isStorage) {
             try {
-                return \Storage::disk('s3')->download($relativePath, $filename);
+                return \Storage::disk($disk)->download($relativePath, $filename);
             } catch (\Exception $e) {
-                abort(500, 'Could not download from S3. Please verify your AWS credentials.');
+                abort(500, 'Could not download file from storage.');
             }
         } else {
             return response()->download($path, $filename);

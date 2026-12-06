@@ -42,8 +42,9 @@ class Document extends Model
         }
 
         try {
-            if (\Illuminate\Support\Facades\Storage::disk()->exists($relativePath)) {
-                $bytes = \Illuminate\Support\Facades\Storage::disk()->size($relativePath);
+            $disk = \App\Support\MediaStorage::diskName();
+            if (\Illuminate\Support\Facades\Storage::disk($disk)->exists($relativePath)) {
+                $bytes = \Illuminate\Support\Facades\Storage::disk($disk)->size($relativePath);
                 if ($bytes >= 1048576) {
                     return number_format($bytes / 1048576, 2) . ' MB';
                 } elseif ($bytes >= 1024) {

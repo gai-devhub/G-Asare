@@ -4,9 +4,12 @@
 
 @section('content')
 <div class="content-section active" data-searchable>
-    <div class="page-header" >
-        <h1 >System Overview</h1>
-        <p >Welcome back, administrator. Here's your portfolio metrics.</p>
+    <div class="page-header">
+        <div>
+            <h1>System Overview</h1>
+            <p>Engineering portfolio telemetry, content health, and cloud storage metrics.</p>
+        </div>
+        <span class="status-pill"><span class="status-pill-dot"></span> Portfolio Online</span>
     </div>
     
     <!-- Stats Grid -->
@@ -197,7 +200,7 @@
                 </div>
                 <p >{{ $globalStorageMB }} MB used</p>
                 <p >of 1 GB allocated</p>
-                <a href="{{ route('admin.my-files') }}" class="btn" >Open Drive</a>
+                <a href="{{ route('admin.my-files') }}" class="btn">Manage Files</a>
             </div>
         </div>
     </div>
@@ -276,22 +279,41 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Pie Chart
     const pieCtx = document.getElementById('pieChart').getContext('2d');
+    const pieLabels = {!! json_encode($pieLabels) !!};
+    const pieData = {!! json_encode($pieData) !!};
+    const hasPieData = !(pieLabels.length === 1 && pieLabels[0] === 'No Data');
+    const surfaceBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-surface').trim() || '#ffffff';
+
+    function createNoDataGradient(context) {
+        const { ctx, chartArea } = context.chart;
+        if (!chartArea) {
+            return 'rgba(148, 163, 184, 0.25)';
+        }
+        const gradient = ctx.createLinearGradient(chartArea.left, chartArea.top, chartArea.right, chartArea.bottom);
+        gradient.addColorStop(0, 'rgba(148, 163, 184, 0.35)');
+        gradient.addColorStop(0.5, 'rgba(203, 213, 225, 0.22)');
+        gradient.addColorStop(1, 'rgba(148, 163, 184, 0.12)');
+        return gradient;
+    }
+
     new Chart(pieCtx, {
         type: 'doughnut',
         data: {
-            labels: {!! json_encode($pieLabels) !!},
+            labels: pieLabels,
             datasets: [{
-                data: {!! json_encode($pieData) !!},
-                backgroundColor: [
-                    '#16a34a',
-                    '#22c55e',
-                    '#4ade80',
-                    '#86efac',
-                    '#bbf7d0'
-                ],
-                borderColor: 'var(--bg-surface)',
-                borderWidth: 2,
-                hoverOffset: 4
+                data: pieData,
+                backgroundColor: hasPieData
+                    ? [
+                        '#16a34a',
+                        '#22c55e',
+                        '#4ade80',
+                        '#86efac',
+                        '#bbf7d0'
+                    ]
+                    : createNoDataGradient,
+                borderColor: hasPieData ? surfaceBg : 'rgba(148, 163, 184, 0.2)',
+                borderWidth: hasPieData ? 2 : 1,
+                hoverOffset: hasPieData ? 4 : 0
             }]
         },
         options: {
@@ -300,7 +322,8 @@ document.addEventListener('DOMContentLoaded', function() {
             cutout: '70%',
             plugins: {
                 legend: { position: 'bottom', labels: { color: '#888888', padding: 20 } },
-                tooltip: { 
+                tooltip: {
+                    enabled: hasPieData,
                     backgroundColor: 'rgba(26, 29, 36, 0.95)', 
                     titleColor: '#22c55e', 
                     bodyColor: '#fff',

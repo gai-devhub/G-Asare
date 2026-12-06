@@ -14,14 +14,36 @@
    Gmail-Style Messages — Scoped to .gm-shell
    ============================================= */
 
-/* Reset content-wrapper padding for full-bleed layout */
-.content-wrapper { padding: 0 !important; height: 100%; }
-.content-section.active { height: 100%; display: flex; flex-direction: column; }
+/* Reset main-content & content-wrapper padding for full-bleed layout */
+.main-content {
+    padding: 0 !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+}
+.content-wrapper {
+    padding: 0 !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
+.content-section.active {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
 
 /* Shell — the full Gmail canvas */
 .gm-shell {
     display: flex;
-    height: calc(100vh - 64px); /* minus topbar */
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
     background: var(--bg-body);
     overflow: hidden;
     position: relative;
@@ -487,7 +509,7 @@
         background: var(--bg-surface);
     }
     .gm-sidebar.mobile-open { transform: translateX(0); }
-    .gm-shell { height: calc(100vh - 64px); }
+    .gm-shell { height: 100%; }
     .gm-main { border-left: none; }
 }
 

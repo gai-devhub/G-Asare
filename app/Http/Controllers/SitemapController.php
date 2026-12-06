@@ -12,8 +12,8 @@ class SitemapController extends Controller
     {
         $siteUrl = url('/');
 
-        $projects = Project::all();
-        $posts = BlogPost::all();
+        $projects = Project::active()->get();
+        $posts = BlogPost::active()->published()->get();
 
         $xml  = '<?xml version="1.0" encoding="UTF-8"?>';
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
@@ -35,11 +35,7 @@ class SitemapController extends Controller
         }
 
         foreach ($projects as $project) {
-            $loc = url('/projects');
-            if (isset($project->slug)) {
-                $loc = url('/news/' . $project->slug);
-            }
-            $xml .= '<url><loc>' . e($loc) . '</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>';
+            $xml .= '<url><loc>' . e(url('/projects')) . '</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>';
         }
 
         foreach ($posts as $post) {

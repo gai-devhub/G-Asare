@@ -44,13 +44,12 @@ class ProjectController extends Controller
             'is_active' => 'nullable|boolean',
             'is_featured' => 'nullable|boolean',
         ]);
-        $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
+        $data['slug'] = $this->uniqueSlug($data['slug'] ?: $data['title']);
         $data['tags'] = !empty($data['tags']) ? array_values(array_filter(array_map('trim', explode(',', $data['tags'])))) : null;
         $data['is_featured'] = $request->has('is_featured');
 
         if ($request->hasFile('image_url')) {
-            $path = $request->file('image_url')->store('projects', 's3');
-            $data['image_url'] = \Storage::disk()->url($path);
+            $data['image_url'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('image_url'), 'projects');
         }
 
         $project = Project::create($data);
@@ -78,13 +77,13 @@ class ProjectController extends Controller
             'is_active' => 'nullable|boolean',
             'is_featured' => 'nullable|boolean',
         ]);
-        $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
+        $data['slug'] = $this->uniqueSlug($data['slug'] ?: $data['title'], $project->id);
         $data['tags'] = !empty($data['tags']) ? array_values(array_filter(array_map('trim', explode(',', $data['tags'])))) : null;
         $data['is_featured'] = $request->has('is_featured');
 
         if ($request->hasFile('image_url')) {
-            $path = $request->file('image_url')->store('projects', 's3');
-            $data['image_url'] = \Storage::disk()->url($path);
+            \App\Support\MediaStorage::delete($project->image_url);
+            $data['image_url'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('image_url'), 'projects');
         } else {
             unset($data['image_url']); // Don't overwrite existing image if no new file is uploaded
         }
@@ -102,6 +101,7 @@ class ProjectController extends Controller
     public function destroy(Project $project)
     {
         $title = $project->title;
+        \App\Support\MediaStorage::delete($project->image_url);
         $project->delete();
         ActivityLog::recordFromRequest(
             'Admin',
@@ -109,5 +109,20 @@ class ProjectController extends Controller
             $title
         );
         return back()->with('success', 'Project deleted.');
+    }
+
+    private function uniqueSlug(string $source, ?int $ignoreId = null): string
+    {
+        $base = Str::slug($source) ?: 'project';
+        $slug = $base;
+        $counter = 2;
+
+        while (Project::where('slug', $slug)
+            ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
+            ->exists()) {
+            $slug = $base . '-' . $counter++;
+        }
+
+        return $slug;
     }
 }

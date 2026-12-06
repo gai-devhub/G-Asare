@@ -18,7 +18,7 @@
     <section id="hero" class="welcome-hero hero-image-bg page-hero-single hero-bg-skills">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left hero-content-centered">
-                <h1>Skills & Expertise</h1>
+                <h1>Skills &amp; <span class="hero-title-accent">Expertise</span></h1>
                 <p>Technologies, frameworks, and tools I work with. A comprehensive overview of my technical capabilities across frontend, backend, and beyond.</p>
                 <div class="hero-stats-inline">
                     <div class="hero-stat-item"><span class="hero-stat-num">{{ $skills->count() }}+</span><span class="hero-stat-label">Skills</span></div>

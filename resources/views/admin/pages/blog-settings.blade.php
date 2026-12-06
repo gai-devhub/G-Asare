@@ -141,15 +141,6 @@
                         <input type="text" name="blog_sidebar_stat4_value" value="{{ \App\Models\Setting::get('blog_sidebar_stat4_value', '50+') }}">
                     </div>
                 </div>
-
-                <h4 class="mt-4 mb-2">Sidebar Video</h4>
-                <div class="form-group">
-                    <label for="blog-sidebar-video">Upload Video File</label>
-                    <input type="file" name="blog_sidebar_video" id="blog-sidebar-video" accept="video/*">
-                    @if(\App\Models\Setting::get('blog_sidebar_video'))
-                        <small class="text-muted mt-1 d-block">Current video: <a href="{{ asset(\App\Models\Setting::get('blog_sidebar_video')) }}" target="_blank">View</a></small>
-                    @endif
-                </div>
                 </div> <!-- End step 2 -->
             </div>
             <div class="modal-footer" id="blog-settings-footer-1">

@@ -18,7 +18,7 @@
     <section id="hero" class="welcome-hero hero-image-bg page-hero-single hero-bg-about">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left hero-content-centered">
-                <h1>Discover My Story</h1>
+                <h1>Discover <span class="hero-title-accent">My Story</span></h1>
                 <p>{{ $profile->tagline ?? 'I am a Software Engineering student and aspiring Solutions Architect, blending academic knowledge with practical AWS cloud expertise.' }}</p>
             </div>
         </div>
@@ -44,26 +44,6 @@
                     @else
                     <img src="{{ asset('images/1783462869_file_00000000e6a4720a83f356bfb12d61a3.png') }}" alt="Gilbert at work - developer workspace" style="width: 100%; object-fit: contain; aspect-ratio: 4/5;">
                     @endif
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Impact Stats -->
-    <section class="impact-stats-section">
-        <div class="container">
-            <div class="impact-stats-flex">
-                <div class="impact-stat-item">
-                    <div class="impact-stat-value">10%</div>
-                    <div class="impact-stat-label">Sustainable innovations</div>
-                </div>
-                <div class="impact-stat-item">
-                    <div class="impact-stat-value">16%</div>
-                    <div class="impact-stat-label">Client empowerment</div>
-                </div>
-                <div class="impact-stat-item">
-                    <div class="impact-stat-value">74%</div>
-                    <div class="impact-stat-label">Satisfaction rate</div>
                 </div>
             </div>
         </div>
@@ -109,13 +89,18 @@
                                 </div>
                             </div>
                         @empty
-                            <div class="empty-state">No technical skills have been added yet.</div>
+                            <div class="empty-state">
+                                <div class="empty-state-icon"><i class="fas fa-code"></i></div>
+                                <h3>No technical skills yet</h3>
+                                <p>Check back later for updates.</p>
+                            </div>
                         @endforelse
                     </div>
                 </div>
                 
                 <div class="skill-levels">
                     <h3>Proficiency Levels</h3>
+                    <p>Here's a breakdown of my hands-on proficiency across core programming languages, frameworks, and cloud technologies:</p>
                     
                     @forelse($skills->where('percentage', '>', 0) as $skill)
                         <div class="skill-level-item">
@@ -128,7 +113,11 @@
                             </div>
                         </div>
                     @empty
-                        <div class="empty-state">No proficiency levels to display.</div>
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fas fa-chart-bar"></i></div>
+                            <h3>No proficiency levels yet</h3>
+                            <p>Check back later for updates.</p>
+                        </div>
                     @endforelse
                 </div>
             </div>
@@ -155,7 +144,11 @@
                         </div>
                     </div>
                 @empty
-                    <div class="empty-state">No work experience has been added yet.</div>
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>No work experience yet</h3>
+                        <p>Check back later for updates.</p>
+                    </div>
                 @endforelse
             </div>
         </div>
@@ -180,7 +173,11 @@
                         <p>{{ $education->institution }}  {!! nl2br(e($education->description)) !!}</p>
                     </div>
                 @empty
-                    <div class="empty-state" style="grid-column: 1 / -1;">No education details have been added yet.</div>
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>No education details yet</h3>
+                        <p>Check back later for updates.</p>
+                    </div>
                 @endforelse
             </div>
             
@@ -200,7 +197,11 @@
                         </div>
                     </div>
                 @empty
-                    <div class="empty-state" style="grid-column: 1 / -1;">No certifications have been added yet.</div>
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon"><i class="fas fa-certificate"></i></div>
+                        <h3>No certifications yet</h3>
+                        <p>Check back later for updates.</p>
+                    </div>
                 @endforelse
             </div>
         </div>

@@ -35,4 +35,20 @@ return [
         ],
     ],
 
+    'github' => [
+        'username' => env('GITHUB_USERNAME'),
+        'token' => env('GITHUB_TOKEN'),
+        'override_repos' => env('GITHUB_OVERRIDE_REPOS'),
+        'override_collaborations' => env('GITHUB_OVERRIDE_COLLABORATIONS'),
+    ],
+
+    'ai_blog' => [
+        'provider' => env('AI_BLOG_PROVIDER', 'gemini'),
+        'gemini_api_key' => env('GEMINI_API_KEY'),
+        'gemini_model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),
+        'openai_api_key' => env('OPENAI_API_KEY'),
+        'openai_model' => env('OPENAI_MODEL', 'gpt-4o-mini'),
+        'unsplash_access_key' => env('UNSPLASH_ACCESS_KEY'),
+    ],
+
 ];

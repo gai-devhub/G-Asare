@@ -17,6 +17,17 @@ class BlogPostController extends Controller
         return view('admin.pages.blog-posts', compact('posts'));
     }
 
+    public function generateWeekly(\App\Services\WeeklyTechBlogAgent $agent)
+    {
+        $post = $agent->generateAndPublish(true);
+
+        if (!$post) {
+            return back()->with('error', 'Could not fetch tech news feeds right now. Please try again later.');
+        }
+
+        return back()->with('success', 'AI Weekly Tech Digest published: ' . $post->title);
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -33,16 +44,14 @@ class BlogPostController extends Controller
             'sort_order' => 'nullable|integer|min:0',
             'is_active' => 'nullable|boolean',
         ]);
-        $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
+        $data['slug'] = $this->uniqueSlug($data['slug'] ?: $data['title']);
 
         if ($request->hasFile('image_path')) {
-            $path = $request->file('image_path')->store('blog_posts', 's3');
-            $data['image_path'] = \Storage::disk('s3')->url($path);
+            $data['image_path'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('image_path'), 'blog_posts');
         }
 
         if ($request->hasFile('author_image_path')) {
-            $path = $request->file('author_image_path')->store('blog_posts', 's3');
-            $data['author_image_path'] = \Storage::disk('s3')->url($path);
+            $data['author_image_path'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('author_image_path'), 'blog_posts');
         }
 
         $post = BlogPost::create($data);
@@ -71,18 +80,18 @@ class BlogPostController extends Controller
             'sort_order' => 'nullable|integer|min:0',
             'is_active' => 'nullable|boolean',
         ]);
-        $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
+        $data['slug'] = $this->uniqueSlug($data['slug'] ?: $data['title'], $blogPost->id);
 
         if ($request->hasFile('image_path')) {
-            $path = $request->file('image_path')->store('blog_posts', 's3');
-            $data['image_path'] = \Storage::disk('s3')->url($path);
+            \App\Support\MediaStorage::delete($blogPost->image_path);
+            $data['image_path'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('image_path'), 'blog_posts');
         } else {
             unset($data['image_path']);
         }
 
         if ($request->hasFile('author_image_path')) {
-            $path = $request->file('author_image_path')->store('blog_posts', 's3');
-            $data['author_image_path'] = \Storage::disk('s3')->url($path);
+            \App\Support\MediaStorage::delete($blogPost->author_image_path);
+            $data['author_image_path'] = \App\Support\MediaStorage::storeAndGetUrl($request->file('author_image_path'), 'blog_posts');
         } else {
             unset($data['author_image_path']);
         }
@@ -100,6 +109,8 @@ class BlogPostController extends Controller
     public function destroy(BlogPost $blogPost)
     {
         $title = $blogPost->title;
+        \App\Support\MediaStorage::delete($blogPost->image_path);
+        \App\Support\MediaStorage::delete($blogPost->author_image_path);
         $blogPost->delete();
         ActivityLog::recordFromRequest(
             'Admin',
@@ -112,7 +123,7 @@ class BlogPostController extends Controller
     /** Public: blog list page */
     public function publicIndex()
     {
-        $dbPosts = BlogPost::ordered()->get();
+        $dbPosts = BlogPost::active()->published()->ordered()->get();
         $profile = Profile::first();
 
         $heroTitle = \App\Models\Setting::get('blog_hero_title', 'Web Development Insights, Trends and News');
@@ -128,7 +139,7 @@ class BlogPostController extends Controller
                 'excerpt' => $post->excerpt ?? Str::limit(strip_tags($post->content), 150),
                 'image' => $post->image_path ?? asset('images/gilly.jpeg'),
                 'author' => $post->author_name ?? $profile?->name ?? 'Admin',
-                'author_image' => $post->author_image_path ?? $profile?->image_path ?? asset('images/afia.jpg'),
+                'author_image' => $post->author_image_path ?? $profile?->image_url ?? asset('images/gilly.jpeg'),
                 'date' => $post->published_at?->format('F Y') ?? 'Draft',
             ];
         })->toArray();
@@ -149,7 +160,7 @@ class BlogPostController extends Controller
     /** Public: single blog post */
     public function publicShow(string $slug)
     {
-        $post = BlogPost::where('slug', $slug)->first();
+        $post = BlogPost::active()->published()->where('slug', $slug)->first();
         if (!$post) {
             abort(404);
         }
@@ -163,11 +174,26 @@ class BlogPostController extends Controller
             'content' => $post->content ?? '',
             'image' => $post->image_path ?? asset('images/gilly.jpeg'),
             'author' => $post->author_name ?? $profile?->name ?? 'Admin',
-            'author_image' => $post->author_image_path ?? $profile?->image_path ?? asset('images/afia.jpg'),
+            'author_image' => $post->author_image_path ?? $profile?->image_url ?? asset('images/gilly.jpeg'),
             'date' => $post->published_at?->format('F Y') ?? 'Draft',
             'signature' => $post->signature ?? '',
         ];
 
         return view('blog-post', ['post' => $postData]);
+    }
+
+    private function uniqueSlug(string $source, ?int $ignoreId = null): string
+    {
+        $base = Str::slug($source) ?: 'post';
+        $slug = $base;
+        $counter = 2;
+
+        while (BlogPost::where('slug', $slug)
+            ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
+            ->exists()) {
+            $slug = $base . '-' . $counter++;
+        }
+
+        return $slug;
     }
 }

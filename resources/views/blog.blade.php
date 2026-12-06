@@ -66,16 +66,6 @@
                         <div class="stat-box"><strong>{{ \App\Models\Setting::get('blog_sidebar_stat4_value', '50+') }}</strong><span>{{ \App\Models\Setting::get('blog_sidebar_stat4_label', 'Projects delivered') }}</span></div>
                     </div>
                 </div>
-                
-                @if(\App\Models\Setting::get('blog_sidebar_video'))
-                <div class="video-container" style="border-radius: 12px; overflow: hidden; margin-top: 20px;">
-                    <video src="{{ asset(\App\Models\Setting::get('blog_sidebar_video')) }}" controls style="width: 100%; display: block; border-radius: 12px;"></video>
-                </div>
-                @else
-                <div class="video-placeholder">
-                    <i class="fas fa-play"></i>
-                </div>
-                @endif
             </aside>
         </div>
     </div>

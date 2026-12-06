@@ -20,88 +20,92 @@
     <section id="hero" class="welcome-hero hero-image-bg page-hero-single hero-bg-connect">
         <div class="container welcome-hero-inner">
             <div class="hero-content-left hero-content-centered">
-                <h1>Let's Connect & Collaborate</h1>
+                <h1>Let's Connect &amp; <span class="hero-title-accent">Collaborate</span></h1>
                 <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Reach out and let's create something amazing together.</p>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact">
+    <section id="contact" class="connect-section">
         <div class="container">
-            <div class="section-title">
-                <h2>Get In Touch</h2>
-                <p>Choose your preferred method to reach out - I typically respond within 24 hours</p>
-            </div>
-            
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-info-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <h3>Email Me</h3>
-                        <p>For project inquiries, collaboration proposals, or detailed discussions.</p>
-                        
-                        <div class="contact-detail">
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:{{ $profile->email ?? 'gaicorporation.official@gmail.com' }}">{{ $profile->email ?? 'gaicorporation.official@gmail.com' }}</a>
-                        </div>
+            <div class="connect-hub">
+                <!-- Left: Dark Practitioner Command Panel -->
+                <div class="connect-panel-dark">
+                    <div class="connect-panel-top">
+                        <h2>Let's Build Something Reliable.</h2>
+                        <p>Reach out directly for software engineering, AWS cloud architecture, or collaboration opportunities.</p>
+                    </div>
+
+                    <div class="connect-channels">
+                        <a href="mailto:{{ $profile->email ?? 'gaicorporation.official@gmail.com' }}" class="connect-channel">
+                            <span class="connect-channel-icon"><i class="fas fa-envelope"></i></span>
+                            <div class="connect-channel-text">
+                                <span class="connect-channel-label">Email Me</span>
+                                <span class="connect-channel-value">{{ $profile->email ?? 'gaicorporation.official@gmail.com' }}</span>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square connect-channel-arrow"></i>
+                        </a>
+
                         @if(!empty(($profile->contact_info ?? [])['email_2']))
-                        <div class="contact-detail">
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:{{ $profile->contact_info['email_2'] }}">{{ $profile->contact_info['email_2'] }}</a>
-                        </div>
+                        <a href="mailto:{{ $profile->contact_info['email_2'] }}" class="connect-channel">
+                            <span class="connect-channel-icon"><i class="fas fa-envelope-open"></i></span>
+                            <div class="connect-channel-text">
+                                <span class="connect-channel-label">Secondary Email</span>
+                                <span class="connect-channel-value">{{ $profile->contact_info['email_2'] }}</span>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square connect-channel-arrow"></i>
+                        </a>
                         @endif
-                    </div>
-                    
-                    <div class="contact-info-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <h3>Call or Text</h3>
-                        <p>For urgent matters or if you prefer to talk directly.</p>
-                        
-                        <div class="contact-detail">
-                            <i class="fas fa-phone"></i>
-                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $profile->phone ?? '+233599215326') }}">{{ $profile->phone ?? '+233 (59) 921-5326' }}</a>
-                        </div>
+
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $profile->phone ?? '+233599215326') }}" class="connect-channel">
+                            <span class="connect-channel-icon"><i class="fas fa-phone"></i></span>
+                            <div class="connect-channel-text">
+                                <span class="connect-channel-label">Call or Text</span>
+                                <span class="connect-channel-value">{{ $profile->phone ?? '+233 (59) 921-5326' }}</span>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square connect-channel-arrow"></i>
+                        </a>
+
                         @if(!empty(($profile->contact_info ?? [])['whatsapp']))
-                        <div class="contact-detail">
-                            <i class="fab fa-whatsapp"></i>
-                            <a href="https://wa.me/{{ preg_replace('/[^0-9+]/', '', $profile->contact_info['whatsapp']) }}">WhatsApp: {{ $profile->contact_info['whatsapp'] }}</a>
-                        </div>
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9+]/', '', $profile->contact_info['whatsapp']) }}" target="_blank" rel="noopener" class="connect-channel">
+                            <span class="connect-channel-icon"><i class="fab fa-whatsapp"></i></span>
+                            <div class="connect-channel-text">
+                                <span class="connect-channel-label">WhatsApp</span>
+                                <span class="connect-channel-value">{{ $profile->contact_info['whatsapp'] }}</span>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square connect-channel-arrow"></i>
+                        </a>
                         @endif
-                        @if(!empty(($profile->contact_info ?? [])['availability_hours']))
-                        <div class="contact-detail">
-                            <i class="fas fa-clock"></i>
-                            <span>Available: {{ $profile->contact_info['availability_hours'] }}</span>
+
+                        <div class="connect-channel connect-channel-static">
+                            <span class="connect-channel-icon"><i class="fas fa-map-marker-alt"></i></span>
+                            <div class="connect-channel-text">
+                                <span class="connect-channel-label">Location</span>
+                                <span class="connect-channel-value">{!! nl2br(e(($profile->contact_info ?? [])['office_address'] ?? "Tesano, GCTU Campus • Accra, Ghana")) !!}</span>
+                            </div>
                         </div>
-                        @endif
                     </div>
-                    
-                    <div class="contact-info-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <h3>Visit or Mail</h3>
-                        <p>Based in Accra, but available for remote work worldwide.</p>
-                        
-                        <div class="contact-detail">
-                            <i class="fas fa-map-pin"></i>
-                            <span>{!! nl2br(e(($profile->contact_info ?? [])['office_address'] ?? "Tesano, GCTU Campus\nAccra, Ghana")) !!}</span>
-                        </div>
-                        @if(!empty(($profile->contact_info ?? [])['work_modes']))
-                        <div class="contact-detail">
-                            <i class="fas fa-globe"></i>
-                            <span>Open to: {{ $profile->contact_info['work_modes'] }}</span>
-                        </div>
+
+                    <div class="connect-panel-foot">
+                        <span><i class="fas fa-bolt"></i> Typically responds within 24 hours</span>
+                        @if(!empty(($profile->contact_info ?? [])['availability_hours']))
+                            <span><i class="fas fa-clock"></i> {{ $profile->contact_info['availability_hours'] }}</span>
+                        @elseif(!empty(($profile->contact_info ?? [])['work_modes']))
+                            <span><i class="fas fa-globe"></i> {{ $profile->contact_info['work_modes'] }}</span>
+                        @else
+                            <span><i class="fas fa-globe"></i> Remote Worldwide</span>
                         @endif
                     </div>
                 </div>
-                
-                <div class="contact-form-container">
-                    <h3 class="form-title">Send a Message</h3>
+
+                <!-- Right: Clean 2-Column Message Form -->
+                <div class="connect-form-panel">
+                    <div class="connect-form-header">
+                        <h3>Send a Direct Message</h3>
+                        <p>Share a few details and I'll get back to you promptly.</p>
+                    </div>
+
                     @if($errors->any())
                         <div class="form-errors">
                             <strong>Please fix the following errors:</strong>
@@ -112,32 +116,34 @@
                             </ul>
                         </div>
                     @endif
+
                     <form id="contactForm" method="POST" action="{{ route('contact.store') }}">
                         @csrf
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="firstName">First Name *</label>
-                                <input type="text" id="firstName" name="firstName" value="{{ old('firstName') }}" required class="{{ $errors->has('firstName') ? 'input-error' : '' }}">
+                                <input type="text" id="firstName" name="firstName" value="{{ old('firstName') }}" placeholder="John" required class="{{ $errors->has('firstName') ? 'input-error' : '' }}">
                                 @error('firstName')<span class="field-error">{{ $message }}</span>@enderror
                             </div>
                             <div class="form-group">
                                 <label for="lastName">Last Name *</label>
-                                <input type="text" id="lastName" name="lastName" value="{{ old('lastName') }}" required class="{{ $errors->has('lastName') ? 'input-error' : '' }}">
+                                <input type="text" id="lastName" name="lastName" value="{{ old('lastName') }}" placeholder="Doe" required class="{{ $errors->has('lastName') ? 'input-error' : '' }}">
                                 @error('lastName')<span class="field-error">{{ $message }}</span>@enderror
                             </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" value="{{ old('email') }}" required class="{{ $errors->has('email') ? 'input-error' : '' }}">
-                            @error('email')<span class="field-error">{{ $message }}</span>@enderror
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="you@company.com" required class="{{ $errors->has('email') ? 'input-error' : '' }}">
+                                @error('email')<span class="field-error">{{ $message }}</span>@enderror
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" placeholder="+233 59 921 5326">
+                            </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" value="{{ old('phone') }}">
-                        </div>
-                        
+
                         <div class="form-group">
                             <label for="subject">Subject *</label>
                             <select id="subject" name="subject" required class="{{ $errors->has('subject') ? 'input-error' : '' }}">
@@ -150,37 +156,38 @@
                             </select>
                             @error('subject')<span class="field-error">{{ $message }}</span>@enderror
                         </div>
-                        
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budget">Project Budget (Optional)</label>
+                                <select id="budget" name="budget">
+                                    <option value="" selected>Select budget range</option>
+                                    <option value="under-5k">Under $5,000</option>
+                                    <option value="5k-15k">$5,000 - $15,000</option>
+                                    <option value="15k-50k">$15,000 - $50,000</option>
+                                    <option value="50k-plus">$50,000+</option>
+                                    <option value="undecided">To be discussed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="timeline">Preferred Timeline (Optional)</label>
+                                <select id="timeline" name="timeline">
+                                    <option value="" selected>Select timeline</option>
+                                    <option value="urgent">Urgent (Less than 1 month)</option>
+                                    <option value="1-3months">1-3 months</option>
+                                    <option value="3-6months">3-6 months</option>
+                                    <option value="6plus">6+ months</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <label for="message">Your Message *</label>
-                            <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project, timeline, budget, and any specific requirements..." class="{{ $errors->has('message') ? 'input-error' : '' }}">{{ old('message') }}</textarea>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project, timeline, or role..." class="{{ $errors->has('message') ? 'input-error' : '' }}">{{ old('message') }}</textarea>
                             @error('message')<span class="field-error">{{ $message }}</span>@enderror
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="budget">Project Budget (Optional)</label>
-                            <select id="budget" name="budget">
-                                <option value="" selected>Select budget range</option>
-                                <option value="under-5k">Under $5,000</option>
-                                <option value="5k-15k">$5,000 - $15,000</option>
-                                <option value="15k-50k">$15,000 - $50,000</option>
-                                <option value="50k-plus">$50,000+</option>
-                                <option value="undecided">To be discussed</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="timeline">Preferred Timeline (Optional)</label>
-                            <select id="timeline" name="timeline">
-                                <option value="" selected>Select timeline</option>
-                                <option value="urgent">Urgent (Less than 1 month)</option>
-                                <option value="1-3months">1-3 months</option>
-                                <option value="3-6months">3-6 months</option>
-                                <option value="6plus">6+ months</option>
-                                <option value="flexible">Flexible</option>
-                            </select>
-                        </div>
-                        
+
                         <button type="submit" class="submit-btn" id="submitBtn">
                             <i class="fas fa-paper-plane"></i> Send Message
                         </button>
@@ -238,7 +245,7 @@
         </div>
     </section>
 
-    <!-- FAQ Section -->
+    {{-- FAQ Section (commented out for now)
     <section id="faq">
         <div class="container">
             <div class="section-title">
@@ -299,6 +306,7 @@
             </div>
         </div>
     </section>
+    --}}
 
     @include('component.footer')
 

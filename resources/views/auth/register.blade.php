@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v={{ filemtime(public_path('css/auth.css')) }}">
     @include('component.favicon')
     <style>
         .password-wrapper{position:relative}
@@ -18,11 +18,22 @@
     </style>
 </head>
 <body>
+    <div class="auth-corner-image" aria-hidden="true">
+        <img src="{{ asset('images/logo.png') }}" alt="">
+    </div>
     <div class="auth-wrapper">
+        <div class="auth-brand">
+            <a href="{{ url('/') }}" class="auth-brand-link">
+                <img src="{{ asset('images/logo.png') }}" alt="G-ASARE" class="auth-brand-logo">
+                <span class="auth-brand-name">G - <span>ASARE</span></span>
+            </a>
+            <a href="{{ url('/') }}" class="auth-back-link"><i class="fas fa-arrow-left"></i> Portfolio</a>
+        </div>
+
         <div class="auth-card">
-            <div class="auth-tabs">
-                <a href="{{ route('login') }}" class="auth-tab">Login</a>
-                <a href="{{ route('register') }}" class="auth-tab active">Register</a>
+            <div class="auth-header">
+                <h1>Create Admin Account</h1>
+                <p>Set up your authorized portfolio credentials and 6-digit passcode.</p>
             </div>
 
             <div class="auth-form-pane active" id="register-pane">
@@ -32,8 +43,8 @@
                 <form method="POST" action="{{ url('/register') }}" class="auth-form" id="register-form">
                     @csrf
                     <div class="form-group">
-                        <label for="register-name">Full Name</label>
-                        <input type="text" id="register-name" name="name" placeholder="John Doe" value="{{ old('name') }}" required>
+                        <label for="register-name">Username</label>
+                        <input type="text" id="register-name" name="name" placeholder="gasare" value="{{ old('name') }}" required>
                         @error('name')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
@@ -46,7 +57,7 @@
                         @enderror
                     </div>
                     <div class="form-group">
-                        <label for="register-password">Create Password</label>
+                        <label for="register-password">Password</label>
                         <div class="password-wrapper">
                             <input type="password" id="register-password" name="password" placeholder="" required>
                             <button type="button" class="password-toggle" data-target="register-password" aria-label="Show password">
@@ -56,15 +67,6 @@
                         @error('password')
                             <span class="form-error">{{ $message }}</span>
                         @enderror
-                    </div>
-                    <div class="form-group">
-                        <label for="register-password-confirm">Confirm Password</label>
-                        <div class="password-wrapper">
-                            <input type="password" id="register-password-confirm" name="password_confirmation" placeholder="" required>
-                            <button type="button" class="password-toggle" data-target="register-password-confirm" aria-label="Show password">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                        </div>
                     </div>
 
                     <div class="passcode-section">
@@ -90,6 +92,7 @@
                         Create Account
                     </button>
                 </form>
+                <p class="auth-switch">Already have an account? <a href="{{ route('login') }}">Login</a></p>
             </div>
         </div>
 

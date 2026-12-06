@@ -16,8 +16,8 @@ class GitHubService
      */
     public function getStats(): array
     {
-        $username = config('services.github.username', env('GITHUB_USERNAME'));
-        $token = config('services.github.token', env('GITHUB_TOKEN'));
+        $username = config('services.github.username');
+        $token = config('services.github.token');
 
         // Fallback default values
         $defaultStats = [
@@ -58,6 +58,8 @@ class GitHubService
                 }';
 
                 $response = Http::withToken($token)
+                    ->timeout(5)
+                    ->connectTimeout(3)
                     ->post('https://api.github.com/graphql', [
                         'query' => $query,
                         'variables' => [
@@ -72,9 +74,15 @@ class GitHubService
                         return $defaultStats;
                     }
 
-                    $repos = env('GITHUB_OVERRIDE_REPOS', $data['repositories']['totalCount'] ?? 0);
+                    $overrideRepos = config('services.github.override_repos');
+                    $repos = $overrideRepos !== null && $overrideRepos !== ''
+                        ? $overrideRepos
+                        : ($data['repositories']['totalCount'] ?? 0);
                     $apiCollaborations = $data['collaboratorRepos']['totalCount'] ?? 0;
-                    $collaborations = env('GITHUB_OVERRIDE_COLLABORATIONS', $apiCollaborations > 0 ? $apiCollaborations : 5);
+                    $overrideCollabs = config('services.github.override_collaborations');
+                    $collaborations = $overrideCollabs !== null && $overrideCollabs !== ''
+                        ? $overrideCollabs
+                        : ($apiCollaborations > 0 ? $apiCollaborations : 5);
                     
                     $totalBytes = collect($data['repositories']['nodes'] ?? [])->sum(function ($repo) {
                         return $repo['languages']['totalSize'] ?? 0;

@@ -40,9 +40,9 @@ class ActivityLog extends Model
 
         return static::record(
             $type,
-            $title,
-            $message ?? $request->fullUrl(),
-            $request->path()
+            \Illuminate\Support\Str::limit($title, 255, ''),
+            \Illuminate\Support\Str::limit($message ?? $request->fullUrl(), 1000, ''),
+            \Illuminate\Support\Str::limit($request->path(), 255, '')
         );
     }
 
