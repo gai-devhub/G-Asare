@@ -130,6 +130,11 @@
 
             form.addEventListener('submit', function() {
                 updateHidden();
+                const btn = form.querySelector('.auth-btn');
+                if (btn && !btn.classList.contains('is-loading')) {
+                    btn.classList.add('is-loading');
+                    btn.innerHTML = '<span class="auth-dots" aria-label="Loading"><span></span><span></span><span></span></span>';
+                }
             });
 
             const toggles = document.querySelectorAll('.password-toggle');

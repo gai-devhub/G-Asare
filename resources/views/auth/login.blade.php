@@ -87,5 +87,17 @@
 
         <p class="auth-footer"><i class="fas fa-shield-alt" style="color: var(--auth-primary); margin-right: 6px;"></i>© {{ date('Y') }} G-ASARE. Protected by 2-step verification.</p>
     </div>
+
+    <script>
+        document.querySelectorAll('.auth-form').forEach(function(form) {
+            form.addEventListener('submit', function() {
+                const btn = form.querySelector('.auth-btn');
+                if (btn && !btn.classList.contains('is-loading')) {
+                    btn.classList.add('is-loading');
+                    btn.innerHTML = '<span class="auth-dots" aria-label="Loading"><span></span><span></span><span></span></span>';
+                }
+            });
+        });
+    </script>
 </body>
 </html>

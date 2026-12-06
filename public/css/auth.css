@@ -304,12 +304,59 @@ body {
 
 .auth-btn {
     width: 100%;
+    min-height: 48px;
     padding: 0.9rem 1.5rem;
     font-size: 1rem;
     font-weight: 600;
     font-family: inherit;
     color: white;
     background: var(--auth-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.auth-btn.is-loading {
+    opacity: 0.9;
+    cursor: wait;
+    pointer-events: none;
+}
+
+.auth-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 20px;
+}
+
+.auth-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: authDotPulse 1s infinite ease-in-out;
+}
+
+.auth-dots span:nth-child(2) {
+    animation-delay: 0.16s;
+}
+
+.auth-dots span:nth-child(3) {
+    animation-delay: 0.32s;
+}
+
+@keyframes authDotPulse {
+    0%, 80%, 100% {
+        transform: scale(0.65);
+        opacity: 0.45;
+    }
+    40% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
     border: none;
     border-radius: 8px;
     cursor: pointer;

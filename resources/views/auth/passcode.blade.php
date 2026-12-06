@@ -172,6 +172,16 @@
                 });
             });
 
+            const setLoading = () => {
+                const btn = form.querySelector('.auth-btn');
+                if (btn && !btn.classList.contains('is-loading')) {
+                    btn.classList.add('is-loading');
+                    btn.innerHTML = '<span class="auth-dots" aria-label="Loading"><span></span><span></span><span></span></span>';
+                }
+            };
+
+            form.addEventListener('submit', setLoading);
+
             function updateHiddenInput() {
                 let passcode = '';
                 inputs.forEach(input => {
@@ -181,6 +191,7 @@
                 
                 // Optional: auto submit when 6 digits are entered
                 if (passcode.length === 6) {
+                    setLoading();
                     setTimeout(() => {
                         form.submit();
                     }, 300);
