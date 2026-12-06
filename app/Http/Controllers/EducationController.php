@@ -15,10 +15,10 @@ class EducationController extends Controller
 
     public function publicIndex()
     {
-        $educations = Education::active()->ordered()->get();
-        $certifications = \App\Models\Certification::active()->ordered()->get();
-        $awards = \App\Models\Award::active()->ordered()->get();
-        $documents = \App\Models\Document::active()->ordered()->get();
+        $educations = Education::active()->ordered()->limit(50)->get();
+        $certifications = \App\Models\Certification::active()->ordered()->limit(50)->get();
+        $awards = \App\Models\Award::active()->ordered()->limit(50)->get();
+        $documents = \App\Models\Document::active()->ordered()->limit(50)->get();
 
         return view('edu&certs', compact('educations', 'certifications', 'awards', 'documents'));
     }

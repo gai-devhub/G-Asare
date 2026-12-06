@@ -123,7 +123,11 @@ class BlogPostController extends Controller
     /** Public: blog list page */
     public function publicIndex()
     {
-        $dbPosts = BlogPost::active()->published()->ordered()->get();
+        $dbPosts = BlogPost::active()
+            ->published()
+            ->ordered()
+            ->select(['id', 'title', 'slug', 'category', 'excerpt', 'image_path', 'author_name', 'author_image_path', 'published_at', 'sort_order'])
+            ->paginate(12);
         $profile = Profile::first();
 
         $heroTitle = \App\Models\Setting::get('blog_hero_title', 'Web Development Insights, Trends and News');
@@ -131,12 +135,12 @@ class BlogPostController extends Controller
         $heroImage = \App\Models\Setting::get('blog_hero_image', 'images/gilly.jpeg');
         $heroImageUrl = $heroImage && !Str::startsWith($heroImage, 'http') ? asset($heroImage) : ($heroImage ?: asset('images/gilly.jpeg'));
 
-        $posts = $dbPosts->map(function ($post) use ($profile) {
+        $posts = $dbPosts->getCollection()->map(function ($post) use ($profile) {
             return [
                 'slug' => $post->slug,
                 'title' => $post->title,
                 'category' => $post->category ?? 'Development',
-                'excerpt' => $post->excerpt ?? Str::limit(strip_tags($post->content), 150),
+                'excerpt' => $post->excerpt ?? '',
                 'image' => $post->image_path ?? asset('images/gilly.jpeg'),
                 'author' => $post->author_name ?? $profile?->name ?? 'Admin',
                 'author_image' => $post->author_image_path ?? $profile?->image_url ?? asset('images/gilly.jpeg'),
@@ -149,6 +153,7 @@ class BlogPostController extends Controller
 
         return view('blog', [
             'posts' => $posts,
+            'paginator' => $dbPosts,
             'heroTitle' => $heroTitle,
             'heroDescription' => $heroDescription,
             'heroImageUrl' => $heroImageUrl,

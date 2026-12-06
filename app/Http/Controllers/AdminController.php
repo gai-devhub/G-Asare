@@ -56,18 +56,29 @@ class AdminController extends Controller
         $storageMB = number_format($rawMB, 1);
         $storagePercent = number_format(($rawMB / 1024) * 100, 1); // out of 1GB
 
-        // For Bar Chart
+        // For Bar Chart (3 single-year queries instead of 36 monthly queries)
+        $yearStart = now()->startOfYear();
+        $yearEnd = now()->endOfYear();
+
+        $countByMonth = function (string $table) use ($yearStart, $yearEnd): array {
+            $counts = array_fill(1, 12, 0);
+            \Illuminate\Support\Facades\DB::table($table)
+                ->whereBetween('created_at', [$yearStart, $yearEnd])
+                ->pluck('created_at')
+                ->each(function ($ts) use (&$counts) {
+                    $m = (int) date('n', strtotime((string) $ts));
+                    $counts[$m] = ($counts[$m] ?? 0) + 1;
+                });
+            return array_values($counts);
+        };
+
         $months = [];
-        $projectData = [];
-        $skillData = [];
-        $blogData = [];
         for ($monthNum = 1; $monthNum <= 12; $monthNum++) {
-            $monthDate = now()->month($monthNum);
-            $months[] = $monthDate->format('M');
-            $projectData[] = \App\Models\Project::whereMonth('created_at', $monthNum)->whereYear('created_at', now()->year)->count();
-            $skillData[] = \App\Models\Skill::whereMonth('created_at', $monthNum)->whereYear('created_at', now()->year)->count();
-            $blogData[] = \App\Models\BlogPost::whereMonth('created_at', $monthNum)->whereYear('created_at', now()->year)->count();
+            $months[] = now()->month($monthNum)->format('M');
         }
+        $projectData = $countByMonth('projects');
+        $skillData = $countByMonth('skills');
+        $blogData = $countByMonth('blog_posts');
 
         // For Pie Chart (Projects by Category)
         $projectsByCategory = \App\Models\Project::select('category', \Illuminate\Support\Facades\DB::raw('count(*) as total'))

@@ -18,7 +18,7 @@ class ProjectController extends Controller
 
     public function publicIndex(GitHubService $githubService)
     {
-        $projects = Project::where('is_active', true)->ordered()->get();
+        $projects = Project::where('is_active', true)->ordered()->limit(60)->get();
         $featuredProject = Project::where('is_active', true)->where('is_featured', true)->first();
         if (!$featuredProject && $projects->count() > 0) {
             $featuredProject = $projects->first();

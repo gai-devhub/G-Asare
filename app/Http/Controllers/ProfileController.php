@@ -82,11 +82,11 @@ class ProfileController extends Controller
     public function publicAbout()
     {
         $profile = Profile::first() ?? new Profile;
-        $skills = Skill::active()->ordered()->get();
-        $experiences = Experience::active()->ordered()->get();
-        $educations = Education::active()->ordered()->get();
-        $certifications = Certification::active()->ordered()->get();
-        $webContent = \App\Models\WebContent::first() ?? new \App\Models\WebContent;
+        $skills = Skill::active()->ordered()->limit(100)->get();
+        $experiences = Experience::active()->ordered()->limit(50)->get();
+        $educations = Education::active()->ordered()->limit(50)->get();
+        $certifications = Certification::active()->ordered()->limit(50)->get();
+        $webContent = new \App\Models\WebContent;
 
         return view('about', compact('profile', 'skills', 'experiences', 'educations', 'certifications', 'webContent'));
     }

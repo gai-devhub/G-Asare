@@ -15,7 +15,7 @@ class ExperienceController extends Controller
 
     public function publicIndex()
     {
-        $experiences = Experience::active()->ordered()->get();
+        $experiences = Experience::active()->ordered()->limit(50)->get();
         return view('journey', compact('experiences'));
     }
 

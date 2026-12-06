@@ -53,6 +53,11 @@
                         <p>Check back later for new insights and news!</p>
                     </div>
                 @endforelse
+                @if(isset($paginator) && $paginator->hasPages())
+                    <div class="blog-pagination" style="margin-top: 2rem;">
+                        {{ $paginator->links() }}
+                    </div>
+                @endif
             </div>
 
             <aside class="blog-sidebar">

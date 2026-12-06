@@ -16,8 +16,9 @@ class WelcomeController extends Controller
         $githubStats = $githubService->getStats();
         
         $galleryFolders = \App\Models\GalleryFolder::where('is_active', true)
+            ->limit(6)
             ->with(['items' => function($query) {
-                $query->where('is_active', true)->orderBy('sort_order')->orderBy('created_at', 'desc');
+                $query->where('is_active', true)->orderBy('sort_order')->orderBy('created_at', 'desc')->limit(12);
             }])->get();
 
         return view('welcome', [

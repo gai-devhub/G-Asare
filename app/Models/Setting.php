@@ -15,20 +15,25 @@ class Setting extends Model
 
     public static function get(string $key, mixed $default = null): mixed
     {
-        $setting = Cache::remember("setting.{$key}", 3600, function () use ($key) {
-            return static::where('key', $key)->first();
+        $all = Cache::remember('settings.all_map', 3600, function () {
+            return static::all()->keyBy('key')->map(fn ($s) => [
+                'value' => $s->value,
+                'type' => $s->type,
+            ])->all();
         });
 
-        if (! $setting) {
+        if (! isset($all[$key])) {
             return $default;
         }
 
-        return match ($setting->type) {
-            'boolean' => filter_var($setting->value, FILTER_VALIDATE_BOOLEAN),
-            'integer' => (int) $setting->value,
-            'float' => (float) $setting->value,
-            'json' => json_decode($setting->value, true),
-            default => $setting->value,
+        $setting = $all[$key];
+
+        return match ($setting['type']) {
+            'boolean' => filter_var($setting['value'], FILTER_VALIDATE_BOOLEAN),
+            'integer' => (int) $setting['value'],
+            'float' => (float) $setting['value'],
+            'json' => json_decode($setting['value'], true),
+            default => $setting['value'],
         };
     }
 
@@ -44,6 +49,7 @@ class Setting extends Model
             ['value' => $value, 'type' => $type]
         );
 
+        Cache::forget('settings.all_map');
         Cache::forget("setting.{$key}");
     }
 }
