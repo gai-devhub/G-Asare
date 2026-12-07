@@ -546,6 +546,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('edit-project-title').value = this.dataset.projectTitle || '';
                 document.getElementById('edit-project-category').value = this.dataset.projectCategory || 'web';
                 document.getElementById('edit-project-description').value = this.dataset.projectDescription || '';
+                const editDetails = document.getElementById('edit-project-details');
+                if (editDetails) editDetails.value = this.dataset.projectDetails || '';
                 document.getElementById('edit-project-url').value = this.dataset.projectUrl || '';
                 document.getElementById('edit-project-github').value = this.dataset.projectGithub || '';
                 document.getElementById('edit-project-image').value = this.dataset.projectImage || '';
@@ -693,20 +695,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('edit-doc-type').value = this.dataset.docType || 'other';
                 document.getElementById('edit-doc-url').value = this.dataset.docUrl || '';
                 document.getElementById('edit-doc-button').value = this.dataset.docButton || 'View';
-            });
-        });
-    }
-
-    // ========== Awards Page ==========
-    if (urls.awards) {
-        document.querySelectorAll('[data-modal-open="edit-award-modal"]').forEach(btn => {
-            btn.addEventListener('click', function () {
-                document.getElementById('edit-award-form').action = urls.awards + '/' + this.dataset.awardId;
-                document.getElementById('edit-award-title').value = this.dataset.awardTitle || '';
-                document.getElementById('edit-award-issuer').value = this.dataset.awardIssuer || '';
-                document.getElementById('edit-award-date').value = this.dataset.awardDate || '';
-                document.getElementById('edit-award-description').value = this.dataset.awardDescription || '';
-                document.getElementById('edit-award-image').value = this.dataset.awardImage || '';
             });
         });
     }

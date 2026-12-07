@@ -7,20 +7,9 @@
             <span class="logo-text">{{ explode(' ', $profile->name ?? 'G - ASARE')[0] }} <span>{{ implode(' ', array_slice(explode(' ', $profile->name ?? 'G - ASARE'), 1)) }}</span></span>
         </a>
         <ul class="nav-links" id="nav-links">
-            <li><a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">Home</a></li>
-            <!-- <li><a href="{{ route('services') }}" class="{{ request()->is('services') ? 'active' : '' }}">Services</a></li> -->
-            <li class="nav-dropdown">
-                <a href="{{ route('about') }}" class="nav-link-dropdown {{ request()->is('about', 'edu*', 'skills', 'journey', 'gallery') ? 'active' : '' }}">About <i class="fas fa-chevron-down dropdown-arrow"></i></a>
-                <ul class="nav-dropdown-menu">
-                    <li><a href="{{ route('about') }}">Me</a></li>
-                    <li><a href="{{ route('edu&certs') }}">Education & Certifications</a></li>
-                    <li><a href="{{ route('skills') }}">Skills</a></li>
-                    <li><a href="{{ route('journey') }}">My Journey</a></li>
-                    <li><a href="{{ route('gallery') }}">Gallery</a></li>
-                </ul>
-            </li>
-            <!-- <li><a href="{{ route('blog') }}" class="{{ request()->is('news*') ? 'active' : '' }}">My Blog</a></li> -->
+            <li><a href="{{ route('about') }}" class="{{ request()->is('about', 'edu*', 'skills', 'journey') ? 'active' : '' }}">About</a></li>
             <li><a href="{{ route('projects') }}" class="{{ request()->is('projects') ? 'active' : '' }}">Projects</a></li>
+            <li><a href="{{ route('gallery') }}" class="{{ request()->is('gallery*') ? 'active' : '' }}">Gallery</a></li>
             <li><a href="{{ route('connect') }}" class="{{ request()->is('connect') ? 'active' : '' }}">Contact</a></li>
         </ul>
         <div class="nav-actions">

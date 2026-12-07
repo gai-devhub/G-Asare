@@ -13,12 +13,6 @@ class ExperienceController extends Controller
         return view('admin.pages.journey', compact('experiences'));
     }
 
-    public function publicIndex()
-    {
-        $experiences = Experience::active()->ordered()->limit(50)->get();
-        return view('journey', compact('experiences'));
-    }
-
     public function store(Request $request)
     {
         Experience::create($request->validate([

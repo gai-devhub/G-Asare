@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('description')->nullable();
+            $table->text('details')->nullable();
             $table->string('image_url')->nullable();
             $table->string('category'); // web, python, php, js (comma for multiple in filter)
             $table->json('tags')->nullable(); // ["Python", "Django", ...]

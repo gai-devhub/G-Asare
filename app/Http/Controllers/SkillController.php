@@ -16,12 +16,6 @@ class SkillController extends Controller
         return view('admin.pages.skills', compact('skills', 'groupCount'));
     }
 
-    public function publicIndex()
-    {
-        $skills = Skill::active()->ordered()->get();
-        return view('skills', compact('skills'));
-    }
-
     public function store(Request $request)
     {
         $skill = Skill::create($request->validate([

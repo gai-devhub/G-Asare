@@ -9,7 +9,7 @@
 <div class="content-section active" data-searchable>
     <div class="page-header">
         <h1><i class="fas fa-mouse-pointer" ></i>Document & Link Activity</h1>
-        <p>Track when visitors view or download your documents, certificates, awards, and files.</p>
+        <p>Track when visitors view or download your documents, certificates, and files.</p>
     </div>
 
     <div class="chart-card">
@@ -53,10 +53,6 @@
                                     $action = 'Viewed';
                                     $itemType = 'Gallery';
                                     $itemName = 'Gallery Page';
-                                } elseif (str_contains($log->link, 'awards')) {
-                                    $action = 'Viewed';
-                                    $itemType = 'Award';
-                                    $itemName = 'Awards Page';
                                 } else {
                                     $action = 'Clicked';
                                     $itemType = 'Web Page';

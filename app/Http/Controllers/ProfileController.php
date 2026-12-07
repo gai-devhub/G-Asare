@@ -86,8 +86,10 @@ class ProfileController extends Controller
         $experiences = Experience::active()->ordered()->limit(50)->get();
         $educations = Education::active()->ordered()->limit(50)->get();
         $certifications = Certification::active()->ordered()->limit(50)->get();
+        $documents = \App\Models\Document::active()->ordered()->limit(50)->get();
+        $blogPosts = \App\Models\BlogPost::active()->published()->ordered()->select(['id', 'title', 'slug', 'category', 'published_at'])->limit(6)->get();
         $webContent = new \App\Models\WebContent;
 
-        return view('about', compact('profile', 'skills', 'experiences', 'educations', 'certifications', 'webContent'));
+        return view('about', compact('profile', 'skills', 'experiences', 'educations', 'certifications', 'documents', 'blogPosts', 'webContent'));
     }
 }

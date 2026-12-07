@@ -37,14 +37,6 @@
                 <h2 class="solutions-title">My <span class="title-light">Projects</span></h2>
                 <p class="solutions-desc">Browse through my portfolio of web development, design, and software projects. Each project includes details about technologies used and challenges solved.</p>
             </div>
-            <div class="projects-filter">
-                <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="ui,ux,ui/ux,ui/ux design">UI/UX</button>
-                <button class="filter-btn" data-filter="web,web development">Web Development</button>
-                <button class="filter-btn" data-filter="app,mobile apps,app development">Mobile Apps</button>
-                <button class="filter-btn" data-filter="python,javascript,php,backend">Backend</button>
-                <button class="filter-btn" data-filter="fullstack,full stack">Full Stack</button>
-            </div>
             <div class="projects-grid" id="projects-grid">
                 @forelse($projects as $project)
                     <div class="project-card" data-category="{{ $project->category }}">
@@ -66,6 +58,7 @@
                                 <a href="#" class="project-link view-details" data-project="{{ $project->id }}" 
                                     data-title="{{ $project->title }}" 
                                     data-desc="{{ $project->description }}" 
+                                    data-details="{{ $project->details ?? $project->description }}" 
                                     data-category="{{ ucfirst($project->category) }}"
                                     data-image="{{ $project->image_url ? asset($project->image_url) : 'https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=1180&q=80' }}"
                                     data-livelink="{{ $project->project_url }}"
@@ -122,6 +115,7 @@
                         data-project="{{ $featuredProject->id }}"
                         data-title="{{ $featuredProject->title }}" 
                         data-desc="{{ $featuredProject->description }}" 
+                        data-details="{{ $featuredProject->details ?? $featuredProject->description }}" 
                         data-category="{{ ucfirst($featuredProject->category) }}"
                         data-image="{{ $featuredProject->image_url ? asset($featuredProject->image_url) : 'https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }}"
                         data-livelink="{{ $featuredProject->project_url }}"
@@ -151,15 +145,6 @@
         </div>
     </section>
 
-    <!-- CTA -->
-    <section class="statement-section">
-        <div class="container">
-            <h2>Have a Project in Mind?</h2>
-            <p>I'm always open to discussing new opportunities and interesting projects. Let's connect and bring your vision to life.</p>
-            <a href="{{ route('connect') }}" class="cta-button cta-margin-top"><i class="fas fa-envelope"></i> Get In Touch</a>
-        </div>
-    </section>
-
     @include('component.footer')
 
     <a href="#hero" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
@@ -169,10 +154,10 @@
         <div class="modal-content">
             <div class="modal-close" id="modalClose"><i class="fas fa-times"></i></div>
             <div class="modal-img">
+                <span class="modal-category" id="modalCategory">Web Development</span>
                 <img id="modalImage" src="" alt="Project">
             </div>
             <div class="modal-body">
-                <span class="modal-category" id="modalCategory">Web Development</span>
                 <h2 id="modalTitle">Project Title</h2>
                 <p id="modalDescription">Project description.</p>
                 <h3>Technologies Used</h3>

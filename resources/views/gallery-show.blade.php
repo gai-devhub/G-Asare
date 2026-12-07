@@ -23,7 +23,12 @@
                         <i class="fas fa-arrow-left"></i> Back to Gallery
                     </a>
                 </p>
-                <h1>{{ $galleryFolder->name }}</h1>
+                @php
+                    $folderWords = preg_split('/\s+/', trim($galleryFolder->name));
+                    $firstWord = array_shift($folderWords);
+                    $restWords = implode(' ', $folderWords);
+                @endphp
+                <h1>{{ $firstWord }}@if($restWords !== '') <span class="hero-title-accent">{{ $restWords }}</span>@endif</h1>
                 <p>Category: {{ $galleryFolder->category ?? 'Uncategorized' }}</p>
                 <div class="hero-stats-inline">
                     <div class="hero-stat-item"><span class="hero-stat-num">{{ $items->count() }}</span><span class="hero-stat-label">Images</span></div>
@@ -38,6 +43,9 @@
                 @forelse($items as $item)
                 <div class="gallery-item">
                     <img src="{{ asset($item->image_url) }}" alt="{{ $item->title ?? 'Gallery Image' }}">
+                    @if($galleryFolder->category)
+                        <span class="gallery-category-badge">{{ $galleryFolder->category }}</span>
+                    @endif
                     <div class="gallery-item-overlay">
                         <div>
                             @if($item->title)
@@ -56,14 +64,6 @@
                 </div>
                 @endforelse
             </div>
-        </div>
-    </section>
-
-    <section class="statement-section">
-        <div class="container">
-            <h2>Like What You See?</h2>
-            <p>Let's discuss how we can bring your vision to life. I'd love to hear about your project.</p>
-            <a href="{{ route('connect') }}" class="cta-button cta-margin-top"><i class="fas fa-envelope"></i> Get In Touch</a>
         </div>
     </section>
 

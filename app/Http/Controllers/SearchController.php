@@ -8,7 +8,6 @@ use App\Models\BlogPost;
 use App\Models\ContactMessage;
 use App\Models\Skill;
 use App\Models\Document;
-use App\Models\Award;
 use App\Models\Certification;
 use App\Models\Education;
 use App\Models\GalleryFolder;
@@ -134,27 +133,6 @@ class SearchController extends Controller
                 ]),
             ];
             $total += $docs->count();
-        }
-
-        // Awards
-        $awards = Award::where('title', 'like', "%{$q}%")
-            ->orWhere('issuer', 'like', "%{$q}%")
-            ->orWhere('description', 'like', "%{$q}%")
-            ->limit(5)->get();
-
-        if ($awards->isNotEmpty()) {
-            $results[] = [
-                'group' => 'Awards',
-                'icon'  => 'fas fa-trophy',
-                'color' => '#f97316',
-                'items' => $awards->map(fn($a) => [
-                    'title'    => $a->title,
-                    'subtitle' => $a->issuer ?? '',
-                    'url'      => route('admin.awards'),
-                    'icon'     => 'fas fa-trophy',
-                ]),
-            ];
-            $total += $awards->count();
         }
 
         // Certifications

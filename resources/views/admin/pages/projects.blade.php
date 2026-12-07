@@ -85,7 +85,7 @@
                                     </ul>
                                 </li>
                                 <li class="divider"></li>
-                                <li><button type="button" data-modal-open="edit-project-modal" data-project-id="{{ $project->id }}" data-project-title="{{ $project->title }}" data-project-category="{{ $project->category }}" data-project-description="{{ $project->description }}" data-project-tags="{{ is_array($project->tags) ? implode(', ', $project->tags) : '' }}" data-project-url="{{ $project->project_url }}" data-project-github="{{ $project->github_url }}" data-project-image="{{ $project->image_url }}" data-project-featured="{{ $project->is_featured ? '1' : '0' }}"><i class="fas fa-edit"></i> Edit</button></li>
+                                <li><button type="button" data-modal-open="edit-project-modal" data-project-id="{{ $project->id }}" data-project-title="{{ $project->title }}" data-project-category="{{ $project->category }}" data-project-description="{{ $project->description }}" data-project-details="{{ $project->details }}" data-project-tags="{{ is_array($project->tags) ? implode(', ', $project->tags) : '' }}" data-project-url="{{ $project->project_url }}" data-project-github="{{ $project->github_url }}" data-project-image="{{ $project->image_url }}" data-project-featured="{{ $project->is_featured ? '1' : '0' }}"><i class="fas fa-edit"></i> Edit</button></li>
                                 <li class="divider"></li>
                                 <li><button type="button" data-modal-open="delete-confirm-modal" data-delete-url="{{ route('admin.projects.destroy', $project) }}" data-delete-name="{{ $project->title }}"><i class="fas fa-trash"></i> Delete</button></li>
                             </ul>
@@ -149,7 +149,11 @@
                 </div>
                 <div class="form-group">
                     <label for="project-description">Description</label>
-                    <textarea name="description" id="project-description" placeholder="Enter project description" rows="4"></textarea>
+                    <textarea name="description" id="project-description" placeholder="Enter project description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="project-details">Project Details</label>
+                    <textarea name="details" id="project-details" placeholder="Enter in-depth project details (architecture, challenges, outcomes...)" rows="4"></textarea>
                 </div>
                 <div class="form-group">
                     <label>Tech Stack / Tools</label>
@@ -239,7 +243,11 @@
                 </div>
                 <div class="form-group">
                     <label for="edit-project-description">Description</label>
-                    <textarea name="description" id="edit-project-description" rows="4"></textarea>
+                    <textarea name="description" id="edit-project-description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-project-details">Project Details</label>
+                    <textarea name="details" id="edit-project-details" placeholder="Enter in-depth project details" rows="4"></textarea>
                 </div>
                 <div class="form-group">
                     <label>Tech Stack / Tools</label>

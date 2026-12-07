@@ -150,8 +150,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (modalImage) modalImage.src = btn.getAttribute('data-image');
             if (modalTitle) modalTitle.textContent = btn.getAttribute('data-title');
             if (modalCategory) modalCategory.textContent = btn.getAttribute('data-category');
-            if (modalDescription) modalDescription.textContent = btn.getAttribute('data-desc');
-            if (modalDetails) modalDetails.textContent = btn.getAttribute('data-desc'); // using desc as details for now
+            if (modalDescription) modalDescription.textContent = btn.getAttribute('data-desc') || '';
+            if (modalDetails) modalDetails.textContent = btn.getAttribute('data-details') || btn.getAttribute('data-desc') || '';
             if (modalLiveLink) {
                 const ll = btn.getAttribute('data-livelink');
                 modalLiveLink.href = ll || '#';
@@ -356,7 +356,8 @@ document.addEventListener('DOMContentLoaded', function() {
         assignReveal('.bento-item', 'zoom', 80);
 
         // Cards, empty states & list items (both current and when populated): staggered rise
-        assignReveal('.solution-card, .competency-card, .welcome-blog-grid .article-card, .article-card, .impact-stat, .project-card, .cert-card, .award-card, .gallery-card, .gallery-item, .doc-item, .education-card, .value-card, .interest-card, .skill-category, .skill-level-item, .story-text, .empty-state', 'up', 80);
+        assignReveal('.solution-card, .competency-card, .welcome-blog-grid .article-card, .article-card, .impact-stat, .project-card, .cert-card, .gallery-card, .gallery-item, .doc-item, .education-card, .value-card, .interest-card, .skill-category, .skill-category-card, .skill-level-item, .story-text, .empty-state', 'up', 80);
+        assignReveal('.skill-list .skill-tag', 'up', 45);
         assignReveal('.capability-item', 'right', 90);
         assignReveal('.edu-timeline-item, .timeline-item', 'up', 80);
 

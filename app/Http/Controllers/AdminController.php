@@ -133,11 +133,6 @@ class AdminController extends Controller
         return view('admin.pages.certifications');
     }
 
-    public function awards()
-    {
-        return view('admin.pages.awards');
-    }
-
     public function myFiles()
     {
         return view('admin.pages.my-files');

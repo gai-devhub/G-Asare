@@ -223,16 +223,9 @@
                 @if(!empty($profile->social_links))
                     @foreach($profile->social_links as $platform => $url)
                         @php $details = $platformDetails[$platform] ?? ['name' => ucfirst($platform), 'icon' => 'fas fa-link', 'bg' => '#666', 'desc' => 'Connect on ' . ucfirst($platform)]; @endphp
-                        <div class="social-card">
-                            <div class="social-icon" style="background-color: {{ $details['bg'] }};">
-                                <i class="{{ $details['icon'] }}" style="color: white;"></i>
-                            </div>
-                            <h3>{{ $details['name'] }}</h3>
-                            <p>{{ $details['desc'] }}</p>
-                            <a href="{{ $url }}" class="social-link" target="_blank">
-                                <i class="{{ $details['icon'] }}" style="color: {{ $details['bg'] }}; margin-right: 5px;"></i> <span style="color: {{ $details['bg'] }}; font-weight: 500;">Connect on {{ $details['name'] }}</span>
-                            </a>
-                        </div>
+                        <a href="{{ $url }}" class="social-icon" style="background-color: {{ $details['bg'] }};" target="_blank" rel="noopener" title="{{ $details['name'] }}" aria-label="{{ $details['name'] }}">
+                            <i class="{{ $details['icon'] }}"></i>
+                        </a>
                     @endforeach
                 @else
                     <div class="empty-state" style="grid-column: 1 / -1;">

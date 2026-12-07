@@ -9,19 +9,17 @@ class ActivityLogController extends Controller
 {
     public function index()
     {
-        // Filter notifications to only show document downloads, views of certificates, awards, and files
+        // Filter notifications to only show document downloads, views of certificates, and files
         $logs = ActivityLog::where(function($query) {
             $query->where('type', 'Download')
                   ->orWhere('title', 'like', '%download%')
                   ->orWhere('title', 'like', '%document%')
                   ->orWhere('title', 'like', '%certificate%')
-                  ->orWhere('title', 'like', '%award%')
                   ->orWhere('title', 'like', '%file%')
                   ->orWhere('link', 'like', '%download%')
                   ->orWhere('link', 'like', '%documents%')
                   ->orWhere('link', 'like', '%edu&certs%')
                   ->orWhere('link', 'like', '%certificate%')
-                  ->orWhere('link', 'like', '%award%')
                   ->orWhere('link', 'like', '%gallery%')
                   ->orWhere('link', 'like', '%my-files%');
         })->latest()->paginate(50);

@@ -13,16 +13,6 @@ class EducationController extends Controller
         return view('admin.pages.education', compact('education'));
     }
 
-    public function publicIndex()
-    {
-        $educations = Education::active()->ordered()->limit(50)->get();
-        $certifications = \App\Models\Certification::active()->ordered()->limit(50)->get();
-        $awards = \App\Models\Award::active()->ordered()->limit(50)->get();
-        $documents = \App\Models\Document::active()->ordered()->limit(50)->get();
-
-        return view('edu&certs', compact('educations', 'certifications', 'awards', 'documents'));
-    }
-
     public function store(Request $request)
     {
         Education::create($request->validate([

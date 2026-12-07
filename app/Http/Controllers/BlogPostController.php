@@ -120,48 +120,6 @@ class BlogPostController extends Controller
         return back()->with('success', 'Blog post deleted.');
     }
 
-    /** Public: blog list page */
-    public function publicIndex()
-    {
-        $dbPosts = BlogPost::active()
-            ->published()
-            ->ordered()
-            ->select(['id', 'title', 'slug', 'category', 'excerpt', 'image_path', 'author_name', 'author_image_path', 'published_at', 'sort_order'])
-            ->paginate(12);
-        $profile = Profile::first();
-
-        $heroTitle = \App\Models\Setting::get('blog_hero_title', 'Web Development Insights, Trends and News');
-        $heroDescription = \App\Models\Setting::get('blog_hero_description', 'Stay informed on the latest web technologies, framework updates, design trends, and development best practices.');
-        $heroImage = \App\Models\Setting::get('blog_hero_image', 'images/gilly.jpeg');
-        $heroImageUrl = $heroImage && !Str::startsWith($heroImage, 'http') ? asset($heroImage) : ($heroImage ?: asset('images/gilly.jpeg'));
-
-        $posts = $dbPosts->getCollection()->map(function ($post) use ($profile) {
-            return [
-                'slug' => $post->slug,
-                'title' => $post->title,
-                'category' => $post->category ?? 'Development',
-                'excerpt' => $post->excerpt ?? '',
-                'image' => $post->image_path ?? asset('images/gilly.jpeg'),
-                'author' => $post->author_name ?? $profile?->name ?? 'Admin',
-                'author_image' => $post->author_image_path ?? $profile?->image_url ?? asset('images/gilly.jpeg'),
-                'date' => $post->published_at?->format('F Y') ?? 'Draft',
-            ];
-        })->toArray();
-
-        $sidebarTitle = \App\Models\Setting::get('blog_sidebar_title', 'Driving Digital Solutions for a Stronger Online Future');
-        $sidebarDescription = \App\Models\Setting::get('blog_sidebar_description', 'I help businesses build web experiences that convert visitors into customers and scale with growth.');
-
-        return view('blog', [
-            'posts' => $posts,
-            'paginator' => $dbPosts,
-            'heroTitle' => $heroTitle,
-            'heroDescription' => $heroDescription,
-            'heroImageUrl' => $heroImageUrl,
-            'sidebarTitle' => $sidebarTitle,
-            'sidebarDescription' => $sidebarDescription,
-        ]);
-    }
-
     /** Public: single blog post */
     public function publicShow(string $slug)
     {

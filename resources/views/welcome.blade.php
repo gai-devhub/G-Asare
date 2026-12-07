@@ -243,39 +243,6 @@
         </div>
     </section>
 
-    <!-- Latest from the Blog - pulls from database -->
-    @if(!empty($latestPosts))
-    <section class="welcome-blog-posts">
-        <div class="container">
-            <h2 class="welcome-blog-title">Latest from the <span class="title-light">Blog</span></h2>
-            <p class="welcome-blog-desc">Recent insights on web development, design trends, and best practices.</p>
-            <div class="welcome-blog-grid">
-                @foreach($latestPosts as $post)
-                <article class="article-card">
-                    <a href="{{ route('blog.post', ['slug' => $post['slug']]) }}" class="article-card-link">
-                        <div class="article-card-img">
-                            <img src="{{ $post['image'] }}" alt="{{ $post['title'] }}">
-                        </div>
-                        <div class="article-card-body">
-                            <span class="category-tag">{{ $post['category'] }}</span>
-                            <h3>{{ $post['title'] }}</h3>
-                            <p>{{ $post['excerpt'] }}</p>
-                            <div class="article-meta">
-                                <img src="{{ $post['author_avatar'] }}" alt="{{ $post['author'] }}">
-                                <span>{{ $post['author'] }}  {{ $post['date'] }}</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-                @endforeach
-            </div>
-            <div class="welcome-blog-cta">
-                <a href="{{ route('blog') }}" class="cta-button">View All Posts <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-    </section>
-    @endif
-
     <!-- Discover the Journey - Image 3 style -->
     <section class="welcome-journey">
         <div class="container journey-grid">

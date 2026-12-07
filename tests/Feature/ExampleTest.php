@@ -18,12 +18,14 @@ class ExampleTest extends TestCase
     public function test_public_pages_return_successful_response(): void
     {
         $this->get('/')->assertStatus(200);
-        $this->get('/services')->assertStatus(200);
         $this->get('/about')->assertStatus(200);
         $this->get('/projects')->assertStatus(200);
-        $this->get('/news')->assertStatus(200);
+        $this->get('/gallery')->assertStatus(200);
         $this->get('/connect')->assertStatus(200);
-        $this->get('/edu&certs')->assertStatus(200);
+        $this->get('/news')->assertRedirect(route('about') . '#blog');
+        $this->get('/edu&certs')->assertRedirect(route('about') . '#education');
+        $this->get('/skills')->assertRedirect(route('about') . '#skills');
+        $this->get('/journey')->assertRedirect(route('about') . '#experience');
         $this->get('/sitemap.xml')->assertStatus(200);
     }
 

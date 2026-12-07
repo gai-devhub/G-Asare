@@ -32,20 +32,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('awards', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
-            $table->string('issuer')->nullable();
-            $table->string('date')->nullable();
-            $table->text('description')->nullable();
-            $table->string('image_url')->nullable();
-            $table->string('icon')->nullable();
-            $table->unsignedInteger('sort_order')->default(0);
-            $table->boolean('is_active')->default(true);
-            $table->timestamps();
-        });
-
-
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
             $table->string('title');

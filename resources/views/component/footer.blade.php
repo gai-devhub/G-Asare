@@ -46,11 +46,9 @@
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a href="{{ url('/') }}">Home</a></li>
-                    <li><a href="{{ route('services') }}">Services</a></li>
                     <li><a href="{{ route('about') }}">About</a></li>
                     <li><a href="{{ route('projects') }}">Projects</a></li>
-                    <li><a href="{{ route('edu&certs') }}">Education & Certs</a></li>
-                    <li><a href="{{ route('blog') }}">News</a></li>
+                    <li><a href="{{ route('gallery') }}">Gallery</a></li>
                     <li><a href="{{ route('connect') }}">Contact</a></li>
                 </ul>
             </div>

@@ -31,10 +31,6 @@ return new class extends Migration
             $table->index(['is_active', 'sort_order']);
         });
 
-        Schema::table('awards', function (Blueprint $table) {
-            $table->index(['is_active', 'sort_order']);
-        });
-
         Schema::table('documents', function (Blueprint $table) {
             $table->index(['is_active', 'sort_order']);
         });
@@ -78,10 +74,6 @@ return new class extends Migration
         });
 
         Schema::table('certifications', function (Blueprint $table) {
-            $table->dropIndex(['is_active', 'sort_order']);
-        });
-
-        Schema::table('awards', function (Blueprint $table) {
             $table->dropIndex(['is_active', 'sort_order']);
         });
 

@@ -10,6 +10,7 @@ class Project extends Model
         'title',
         'slug',
         'description',
+        'details',
         'image_url',
         'category',
         'tags',

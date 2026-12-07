@@ -70,57 +70,48 @@
         <div class="container">
             <div class="section-title">
                 <h2>My Skills</h2>
-                <p>A combination of technical expertise and creative problem-solving</p>
+                <p>A combination of technical expertise and creative problem-solving across frontend, backend, and cloud</p>
             </div>
-            
-            <div class="skills-container">
-                <div class="skills-intro">
-                    <h3>Technical Expertise</h3>
-                    <p>I've cultivated a diverse skill set that allows me to tackle projects from concept to completion. Here's an overview of my technical capabilities:</p>
-                    
-                    <div class="skills-list">
-                        @forelse($skills->groupBy('category') as $category => $categorySkills)
-                            <div class="skill-category">
-                                <h4>{{ $category }}</h4>
-                                <div class="skill-items">
-                                    @foreach($categorySkills as $skill)
-                                        <span class="skill-item">{{ $skill->name }}</span>
-                                    @endforeach
-                                </div>
+
+            @if($skills->isNotEmpty())
+                <div class="skills-categories-flex">
+                    @foreach($skills->groupBy('category') as $mainCategory => $categorySkills)
+                        <div class="skill-main-group">
+                            <div class="edu-section-header solutions-header">
+                                <h3 class="solutions-title" style="font-size: 1.5rem;">{{ $mainCategory }}</h3>
                             </div>
-                        @empty
-                            <div class="empty-state">
-                                <div class="empty-state-icon"><i class="fas fa-code"></i></div>
-                                <h3>No technical skills yet</h3>
-                                <p>Check back later for updates.</p>
-                            </div>
-                        @endforelse
-                    </div>
-                </div>
-                
-                <div class="skill-levels">
-                    <h3>Proficiency Levels</h3>
-                    <p>Here's a breakdown of my hands-on proficiency across core programming languages, frameworks, and cloud technologies:</p>
-                    
-                    @forelse($skills->where('percentage', '>', 0) as $skill)
-                        <div class="skill-level-item">
-                            <div class="skill-name">
-                                <span>{{ $skill->name }}</span>
-                                <span>{{ $skill->percentage }}%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: {{ $skill->percentage }}%;"></div>
+                            <div class="skills-grid">
+                                @foreach($categorySkills->groupBy('sub_category') as $subCat => $subSkills)
+                                    <div class="skill-category-card">
+                                        @if($subCat)
+                                            <div class="skill-category-header">
+                                                <div class="skill-category-icon"><i class="fas fa-code"></i></div>
+                                                <h3>{{ $subCat }}</h3>
+                                            </div>
+                                        @endif
+                                        <div class="skill-list">
+                                            @foreach($subSkills->sortBy('sort_order') as $skill)
+                                                <span class="skill-tag {{ $skill->percentage !== null ? 'has-level' : '' }}">
+                                                    {{ $skill->name }}
+                                                    @if($skill->percentage !== null)
+                                                        <span class="skill-level">{{ $skill->percentage }}%</span>
+                                                    @endif
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
-                    @empty
-                        <div class="empty-state">
-                            <div class="empty-state-icon"><i class="fas fa-chart-bar"></i></div>
-                            <h3>No proficiency levels yet</h3>
-                            <p>Check back later for updates.</p>
-                        </div>
-                    @endforelse
+                    @endforeach
                 </div>
-            </div>
+            @else
+                <div class="empty-state">
+                    <div class="empty-state-icon"><i class="fas fa-code"></i></div>
+                    <h3>No technical skills yet</h3>
+                    <p>Check back later for updates.</p>
+                </div>
+            @endif
         </div>
     </section>
 
@@ -170,7 +161,12 @@
                         </div>
                         <h3>{{ $education->degree }}</h3>
                         <div class="date">{{ $education->date_from }} - {{ $education->date_to ?? 'Present' }}</div>
-                        <p>{{ $education->institution }}  {!! nl2br(e($education->description)) !!}</p>
+                        @if($education->institution)
+                            <h4 class="education-institution">{{ $education->institution }}</h4>
+                        @endif
+                        @if($education->description)
+                            <p>{!! nl2br(e($education->description)) !!}</p>
+                        @endif
                     </div>
                 @empty
                     <div class="empty-state" style="grid-column: 1 / -1;">
@@ -185,15 +181,21 @@
                 <h3>Professional Certifications</h3>
             </div>
             
-            <div class="certifications-grid">
+            <div class="cert-grid">
                 @forelse($certifications as $certification)
                     <div class="cert-card">
-                        <div class="cert-icon">
+                        <div class="cert-card-icon">
                             <i class="{{ $certification->icon ?? 'fas fa-certificate' }}"></i>
                         </div>
-                        <div class="cert-info">
-                            <h4>{{ $certification->name }}</h4>
-                            <p>{{ $certification->issuer }}  {{ $certification->year }}</p>
+                        <div class="cert-card-body">
+                            <h3>{{ $certification->name }}</h3>
+                            <p class="cert-card-issuer">{{ $certification->issuer }}</p>
+                            @if($certification->date_issued ?? $certification->year)
+                                <span class="cert-card-date">{{ $certification->date_issued ?? $certification->year }}</span>
+                            @endif
+                            @if(!empty($certification->credential_url))
+                                <a href="{{ $certification->credential_url }}" class="cert-card-link" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Credential</a>
+                            @endif
                         </div>
                     </div>
                 @empty
@@ -204,6 +206,72 @@
                     </div>
                 @endforelse
             </div>
+        </div>
+    </section>
+
+    <!-- Documents -->
+    <section id="documents" class="edu-section welcome-solutions edu-section-bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Documents</h2>
+                <p>Resume, transcripts, and other documents available for view and download</p>
+            </div>
+            <div class="doc-list">
+                @forelse($documents as $doc)
+                <div class="doc-item">
+                    <div class="doc-item-info">
+                        <div class="doc-item-icon"><i class="fas fa-file-pdf"></i></div>
+                        <div class="doc-item-text">
+                            <h4>{{ $doc->title }}</h4>
+                            <span>{{ $doc->description }}</span>
+                        </div>
+                    </div>
+                    @if($doc->file_path)
+                    <div class="doc-item-actions">
+                        <a href="#" class="doc-item-view" data-url="{{ \App\Support\MediaStorage::url($doc->file_path) }}" data-title="{{ $doc->title }}" title="View" aria-label="View {{ $doc->title }}"><i class="fas fa-eye"></i></a>
+                        <a href="{{ route('documents.download', $doc) }}" class="doc-item-download" title="Download" aria-label="Download {{ $doc->title }}"><i class="fas fa-download"></i></a>
+                    </div>
+                    @endif
+                </div>
+                @empty
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fas fa-file-alt"></i></div>
+                        <h3>No documents found</h3>
+                        <p>Check back later for updates.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    <!-- Writing & Blog List -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-title">
+                <h2>Writing &amp; Notes</h2>
+                <p>Recent articles and technical notes</p>
+            </div>
+            @if($blogPosts->isNotEmpty())
+                <ul class="about-blog-list">
+                    @foreach($blogPosts as $post)
+                        <li>
+                            <a href="{{ route('blog.post', ['slug' => $post->slug]) }}" class="about-blog-row" target="_blank" rel="noopener">
+                                <span class="about-blog-title">{{ $post->title }}</span>
+                                <span class="about-blog-meta">
+                                    @if($post->category)
+                                        <span>{{ $post->category }}</span>
+                                        <span>&middot;</span>
+                                    @endif
+                                    <span>{{ $post->published_at?->format('M Y') ?? 'Recent' }}</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="about-blog-empty">No articles published yet.</p>
+            @endif
         </div>
     </section>
 
@@ -219,39 +287,39 @@
                 <div class="story-text">
                     {!! nl2br(e($webContent->philosophy_content ?? "I believe that technology should serve people, not the other way around. Every line of code I write and every design decision I make is guided by this principle. Great digital experiences are intuitive, accessible, and delightful to use.\n\nMy approach combines technical excellence with empathy for the end user. I strive to understand not just what users need, but why they need it. This user-centered mindset informs everything from high-level architecture decisions to the smallest interaction details.")) !!}
                 </div>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>User-Centered</h4>
+                    <p>Always designing with the end user in mind, prioritizing their needs and experiences.</p>
+                </div>
                 
-                <div class="values-grid">
-                    <div class="value-card">
-                        <div class="value-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h4>User-Centered</h4>
-                        <p>Always designing with the end user in mind, prioritizing their needs and experiences.</p>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-code"></i>
                     </div>
-                    
-                    <div class="value-card">
-                        <div class="value-icon">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <h4>Clean Code</h4>
-                        <p>Writing maintainable, efficient code that other developers can understand and build upon.</p>
+                    <h4>Clean Code</h4>
+                    <p>Writing maintainable, efficient code that other developers can understand and build upon.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
                     </div>
-                    
-                    <div class="value-card">
-                        <div class="value-icon">
-                            <i class="fas fa-lightbulb"></i>
-                        </div>
-                        <h4>Continuous Learning</h4>
-                        <p>Staying curious and constantly updating my skills to keep up with evolving technologies.</p>
+                    <h4>Continuous Learning</h4>
+                    <p>Staying curious and constantly updating my skills to keep up with evolving technologies.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
                     </div>
-                    
-                    <div class="value-card">
-                        <div class="value-icon">
-                            <i class="fas fa-hands-helping"></i>
-                        </div>
-                        <h4>Collaboration</h4>
-                        <p>Believing that the best results come from diverse teams working together effectively.</p>
-                    </div>
+                    <h4>Collaboration</h4>
+                    <p>Believing that the best results come from diverse teams working together effectively.</p>
                 </div>
             </div>
         </div>
@@ -311,24 +379,25 @@
         </div>
     </section>
 
-    <!-- Call to Action -->
-    <section class="statement-section">
-        <div class="container">
-            <h2>Let's Work Together</h2>
-            <p>I'm always interested in new opportunities and exciting projects. Whether you need a website, web application, or consultation on your digital strategy, let's connect.</p>
-            <a href="{{ route('connect') }}" class="cta-button cta-margin-top">
-                <i class="fas fa-envelope"></i> Get In Touch
-            </a>
-        </div>
-    </section>
-
     @include('component.footer')
 
     <!-- Back to Top Button -->
-    <a href="#about-hero" class="back-to-top" id="backToTop">
+    <a href="#hero" class="back-to-top" id="backToTop">
         <i class="fas fa-chevron-up"></i>
     </a>
 
     <script src="{{ asset('js/style.js') }}"></script>
+    <script>
+        document.querySelectorAll('.doc-item-view').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                let url = this.getAttribute('data-url');
+                if (url.match(/\.(doc|docx|xls|xlsx|ppt|pptx)$/i)) {
+                    url = 'https://docs.google.com/viewer?url=' + encodeURIComponent(url);
+                }
+                window.open(url, '_blank');
+            });
+        });
+    </script>
 </body>
 </html>

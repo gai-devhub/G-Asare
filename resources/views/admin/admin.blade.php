@@ -165,11 +165,10 @@
                         </ul>
                     </li>
                     
-                    <li class="sidebar-dropdown {{ request()->routeIs('admin.certifications') || request()->routeIs('admin.awards') || request()->routeIs('admin.my-files') ? 'active open' : '' }}">
+                    <li class="sidebar-dropdown {{ request()->routeIs('admin.certifications') || request()->routeIs('admin.my-files') ? 'active open' : '' }}">
                         <a href="#" class="sidebar-dropdown-trigger"><i class="fas fa-folder"></i> <span>Documents</span> <i class="fas fa-chevron-down dropdown-arrow"></i></a>
                         <ul class="sidebar-submenu">
                             <li><a href="{{ route('admin.certifications') }}" class="{{ request()->routeIs('admin.certifications') ? 'active' : '' }}">Certification</a></li>
-                            <li><a href="{{ route('admin.awards') }}" class="{{ request()->routeIs('admin.awards') ? 'active' : '' }}">Awards</a></li>
                             <li><a href="{{ route('admin.my-files') }}" class="{{ request()->routeIs('admin.my-files') ? 'active' : '' }}">My Files</a></li>
                         </ul>
                     </li>
@@ -285,7 +284,6 @@
         blogPosts: '{{ url("admin/blog-posts") }}',
         blogSettings: '{{ url("admin/blog-settings") }}',
         myFiles: '{{ url("admin/my-files") }}',
-        awards: '{{ url("admin/awards") }}',
         csrf: '{{ csrf_token() }}'
     };
     </script>

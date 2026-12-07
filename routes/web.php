@@ -3,7 +3,6 @@
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\AwardController;
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\ContactMessageController;
@@ -28,9 +27,9 @@ Route::get('/', [App\Http\Controllers\WelcomeController::class, '__invoke']);
 Route::post('/subscribe', [SubscriberController::class, 'store'])->middleware('throttle:10,1')->name('subscribe');
 Route::get('/unsubscribe/{email}', [SubscriberController::class, 'unsubscribe'])->middleware('signed')->name('unsubscribe');
 
-Route::get('/skills', [SkillController::class, 'publicIndex'])->name('skills');
+Route::get('/skills', fn () => redirect()->to(route('about') . '#skills'))->name('skills');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
-Route::get('/journey', [ExperienceController::class, 'publicIndex'])->name('journey');
+Route::get('/journey', fn () => redirect()->to(route('about') . '#experience'))->name('journey');
 Route::get('/gallery', [GalleryController::class, 'publicIndex'])->name('gallery');
 Route::get('/gallery/folder/{galleryFolder}', [App\Http\Controllers\GalleryFolderController::class, 'publicShow'])->name('gallery.folder');
 
@@ -39,9 +38,9 @@ Route::get('/services', function () { return view('services'); })->name('service
 Route::get('/projects', [ProjectController::class, 'publicIndex'])->name('projects');
 Route::get('/connect', function () { return view('connect'); })->name('connect');
 Route::post('/connect', [App\Http\Controllers\ContactController::class, 'store'])->middleware('throttle:10,1')->name('contact.store');
-Route::get('/edu&certs', [EducationController::class, 'publicIndex'])->name('edu&certs');
+Route::get('/edu&certs', fn () => redirect()->to(route('about') . '#education'))->name('edu&certs');
 Route::get('/documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
-Route::get('/news', [BlogPostController::class, 'publicIndex'])->name('blog');
+Route::get('/news', fn () => redirect()->to(route('about') . '#blog'))->name('blog');
 Route::get('/news/{slug}', [BlogPostController::class, 'publicShow'])->name('blog.post');
 
 //Auth routes
@@ -91,12 +90,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', \App\Http\Middleware
     Route::post('/certifications', [CertificationController::class, 'store'])->name('certifications.store');
     Route::put('/certifications/{certification}', [CertificationController::class, 'update'])->name('certifications.update');
     Route::delete('/certifications/{certification}', [CertificationController::class, 'destroy'])->name('certifications.destroy');
-
-    // Awards
-    Route::get('/awards', [AwardController::class, 'index'])->name('awards');
-    Route::post('/awards', [AwardController::class, 'store'])->name('awards.store');
-    Route::put('/awards/{award}', [AwardController::class, 'update'])->name('awards.update');
-    Route::delete('/awards/{award}', [AwardController::class, 'destroy'])->name('awards.destroy');
 
     // My Files / Documents
     Route::get('/my-files', [DocumentController::class, 'index'])->name('my-files');
