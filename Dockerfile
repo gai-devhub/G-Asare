@@ -14,7 +14,7 @@ RUN npm install
 # Copy application source
 COPY . .
 
-# Build production assets
+# Build production Vite assets
 RUN npm run build
 
 # Verify Vite generated the manifest
@@ -52,8 +52,16 @@ RUN a2enmod rewrite headers \
 # Copy Laravel application
 COPY . .
 
-# Copy compiled frontend assets
+# Copy compiled Vite assets
 COPY --from=assets /app/public/build ./public/build
+
+# Verify all five static frontend files
+RUN ls -lah public/css/ public/js/ \
+    && test -f public/css/style.css \
+    && test -f public/css/admin.css \
+    && test -f public/css/auth.css \
+    && test -f public/js/style.js \
+    && test -f public/js/admin-page.js
 
 # Install production dependencies
 RUN composer install \
@@ -69,6 +77,7 @@ COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R ug+rwX storage bootstrap/cache
 
+# Production environment
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 
