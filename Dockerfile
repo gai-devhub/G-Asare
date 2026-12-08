@@ -1,4 +1,7 @@
-# Build frontend assets
+
+# ==========================================
+# BUILD FRONTEND ASSETS
+# ==========================================
 FROM node:22-alpine AS assets
 
 WORKDIR /app
@@ -9,7 +12,9 @@ RUN npm install
 RUN npm run build
 
 
-# PHP and Apache application
+# ==========================================
+# PHP AND APACHE APPLICATION
+# ==========================================
 FROM php:8.4-apache
 
 # Install required system dependencies and PHP extensions
@@ -55,9 +60,13 @@ COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R ug+rwX storage bootstrap/cache
 
+# Production environment
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 
 EXPOSE 10000
 
-CMD ["apache2-foreground"]
+# ==========================================
+# AUTOMATIC DATABASE MIGRATIONS
+# ==========================================
+CMD ["sh", "-c", "php artisan migrate --force && exec apache2-foreground"]
