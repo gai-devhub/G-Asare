@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+
+.git
+.gitignore
+.vscode
+
+vendor/
+node_modules/
+
+.DS_Store
+
+.phpunit.cache
+.phpunit.result.cache
+
+storage/logs/*
