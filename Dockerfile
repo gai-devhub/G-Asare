@@ -6,10 +6,19 @@ FROM node:22-alpine AS assets
 
 WORKDIR /app
 
-COPY . .
+# Copy dependency files first
+COPY package*.json ./
 
 RUN npm install
+
+# Copy application source
+COPY . .
+
+# Build production assets
 RUN npm run build
+
+# Verify Vite generated the manifest
+RUN test -f public/build/manifest.json
 
 
 # ==========================================
@@ -17,7 +26,7 @@ RUN npm run build
 # ==========================================
 FROM php:8.4-apache
 
-# Install required system dependencies and PHP extensions
+# Install system dependencies and PHP extensions
 RUN apt-get update && apt-get install -y \
     libpq-dev \
     libicu-dev \
@@ -60,13 +69,10 @@ COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R ug+rwX storage bootstrap/cache
 
-# Production environment
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 
 EXPOSE 10000
 
-# ==========================================
-# AUTOMATIC DATABASE MIGRATIONS
-# ==========================================
+# Automatically run database migrations
 CMD ["sh", "-c", "php artisan migrate --force && exec apache2-foreground"]
